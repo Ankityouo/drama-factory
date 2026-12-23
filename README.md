@@ -71,7 +71,8 @@ Paste this to your agent (Claude Code / Codex / anything with a terminal):
 4. **Render** - the ComfyUI graph (MiniMax H3 / Singularity v1.3 + Pika H3 Flex) makes a draft
    at 1 MP. Continuity is written into the prompts, never chained from frames: each clip opens
    on a different shot/person/angle than the previous clip ended on, with fixed blocking
-   (DRAMA_SYSTEM 4.5B).
+   (DRAMA_SYSTEM 4.5B). The workflow's face refiner runs only on clips marked `face_refine: yes`
+   — the ones where a face is small/far from camera; everywhere else it stays off.
 5. **QA** - faster-whisper transcribes every take; the driver compares it against the expected
    lines and re-rolls (max 3 takes) until every line is heard.
 6. **Upscale** - ReCaVSR to 1080p-class.

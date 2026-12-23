@@ -29,5 +29,6 @@
  "upscale_tiles": false,
  "megapixels": 1.0,
  "mp_by_refs": false,
+ "face_refine": false,
  "upscaler": "recavsr"
 }

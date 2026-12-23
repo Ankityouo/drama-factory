@@ -14,7 +14,7 @@ defaults differ (static camera, calm pacing), **section 4.4 of this file wins**.
 | Video workflow | The current graph is `workflows\workflow_v4_api.json` (the v4 SharpLockedUpscale graph with **Singularity v1.3**): model `Minimax-h3_Singularity_ref2va_Pruned_v1.3_int8.safetensors` + `pika_h3_flex_ref2va_comfy_bf16` LoRA 1.0 (always on), all EXTRA LORAs off exactly as saved, sol-attn tau 1.3, lcm 6-step Pika curve, used exactly as saved. The graph is driven by the `GRAPHS` map in `clip.py` (the default entry); for a 3D-animated series use `workflow_v4_api_3d.json`. The Singularity V3 + Pika6 graph (`workflow_v3pika6_api.json`) and the Pika Flex graph ship in `workflows\` and are selectable via series.json `"api"` |
 | Upscale + size | **ReCaVSR replaces the MiniMax H3 latent upscale**: `engine\recavsr.py SERIES CLIP` runs the `ReCaVSR AUTO Upscale Any Video` workflow as saved (`workflows\workflow_recavsr.json`, auto fit up to 4x / 3840 long side) on the checked step-1 preview. New videos are made at **1 megapixel** (series.json `"megapixels": 1.0`). Takes made before the switch are upscaled as they are, not recreated. Overrides the 0.5 MP and FINAL SIZE rows below |
 | Daylight | "Don't make too dark or night videos": bright day and golden hour, no night scenes |
-| Face refiner | **Never.** `9. FACE REFINE?` stays `false` |
+| Face refiner | **Only when faces are small.** `9. FACE REFINE?` stays `false` by default; set it `true` for a clip only when a main character's face is small in frame (wide shot, character far from camera) — mark that clip `face_refine: yes` in the episode file, under its `refs:` line. Medium close-ups and close-ups: always `false`. Prefer a closer shot first; the refiner is the fallback for small faces, not a substitute for framing |
 | Reference pictures | **P-H3-Image (MiniMax H3 image) at 8 MP** for every character sheet, location, prop and edit, run by `engine\gen_ph3.py SERIES` from `_work\refs_spec.json` (an item with `refs` is an edit). `gen_ph3.py` builds the MiniMax H3 Image t2i/edit graphs itself (matching the official `PH3_Text_to_Image_16GB.json` / `PH3_Edit_8_Images_16GB.json` workflows). Section 3's layouts and checks still apply; the Qwen Image 2.1 notes in 3.1 are history |
 | Speed | **Speed-first** (section 4.5): Episode 1 starts with the hit already happening in the first second, the story continues clip to clip with no time skips — but every clip opens on a different shot/person/angle than the previous clip ended on (section 4.5B) — and something new happens in every shot. A common failure mode: a boring, slow phase where people just swipe |
 | Aspect ratio | **9:16** vertical, always |
@@ -228,7 +228,9 @@ Ref2VA (full reference) format from [MINIMAX_H3_PROMPT_GUIDE.md](MINIMAX_H3_PROM
 8. **Steady light**, no flashing lights, no coloured neon, no screens with readable text.
 9. **Describe only what should exist.** No ban lists (CFG 1, they add the thing).
 10. **Restate look anchors after every cut** (hair colour, outfit colour) so faces don't drift.
-11. Faces that matter are in medium shots or closer.
+11. Faces that matter are in medium shots or closer. If a shot must be wide with small faces, mark that
+    clip `face_refine: yes` in the episode file so the workflow's face refiner runs on it (section 0);
+    every clip without small faces keeps the refiner off.
 12. Blood, wounds, crying make-up: keep stains small and on clothes, not faces.
 
 ### 4.4 Energy: no dead air, real movement, aggressive drama
@@ -354,6 +356,7 @@ main character; in a live-action series a rich kid slaps the main character. Sto
 
 **D. Check before rendering** (in addition to 4.4 E)
 - [ ] Ep 1 shot 1 is the impact itself; the first line is in the first 1.5 s.
+- [ ] Any shot with a small/far main face -> clip marked `face_refine: yes`; all other clips refiner off.
 - [ ] Every clip opens on a different shot/person/angle than the previous clip ended on; no frame from a
   previous clip is in `refs:`; blocking (room map, places, prop places) is identical in every clip.
 - [ ] Every shot adds a new event; no repeated beat; no pure reaction shot.
@@ -384,7 +387,7 @@ main character; in a live-action series a rich kid slaps the main character. Sto
 | 149, 150, 154, 155, 300-304 | 1. Picture 1-9 | the clip's refs in order (unused ones left out) |
 | 129 | Seed | random, recorded for each take |
 | 184 / 185 | Keep this video / 8. WHICH VIDEO | take name prefix `CODE_E01_C01` / the take to upscale |
-| 206 | 9. FACE REFINE? | **always `false`. No face refiner** |
+| 206 | 9. FACE REFINE? | **`false` by default; `true` only for clips marked `face_refine: yes`** (small/far faces — section 0) |
 
 Everything else stays exactly as in the file:
 

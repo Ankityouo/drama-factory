@@ -56,6 +56,10 @@ standard folders. Then:
 - Write `<SERIES>\video prompts\Episode N.md` in the six-section Ref2VA format from
   `rules/MINIMAX_H3_PROMPT_GUIDE.md`, obeying DRAMA_SYSTEM section 4 (shot plan, word budget
   24-34, no-glitch rules 4.3, energy 4.4, speed-first 4.5). Dialogue in `<d>[English] ...</d>`.
+- Face refiner per clip: if any shot leaves a main character's face small in frame (wide shot,
+  character far from camera), add `face_refine: yes` under that clip's `refs:` line in the episode
+  file; otherwise leave it off (default). Prefer a closer shot first — the refiner is the fallback
+  for small faces, not a substitute for framing.
 - Continuity between clips (DRAMA_SYSTEM 4.5B): never upload a frame from a previous clip as a
   reference — chained frames compound contrast and drift every round. Every clip opens on a
   different shot/person/angle than the previous clip ended on (plan each clip's end state, then
@@ -107,7 +111,8 @@ the legacy graph (old episodes only).
 - Never re-render a clip unless it is really bad (DRAMA_SYSTEM 7). The first take is used.
 - Never open Comfy Desktop while a render runs - it kills the headless server.
 - Never edit `_work\state.json` while a `clip.py` job runs.
-- Face refiner always `false`. No music bed. 9:16 always.
+- Face refiner off by default — on only for clips marked `face_refine: yes` (a main face is
+  small/far from camera in some shot). No music bed. 9:16 always.
 - Never use a frame from a previous clip as a reference; each clip opens on a different
   shot/person/angle than the previous clip ended on (DRAMA_SYSTEM 4.5B).
 - At most 2 people in a shot, at most 3 named characters per clip (DRAMA_SYSTEM 4.3).

@@ -50,6 +50,8 @@ Write `<SERIES>\video prompts\Episode N.md`: one `## E01_C01` block per clip wit
 - Speed-first (4.5 D): Ep 1 shot 1 is the impact; first line within 1.5 s; the story continues
   clip to clip with no time skips, but every clip opens on a different shot/person/angle than the
   previous clip ended on; a new event in every shot.
+- Face refiner per clip: a main face small in frame (wide shot, far from camera) -> add
+  `face_refine: yes` under that clip's `refs:` line; otherwise leave it off (default).
 - Continuity (4.5 B): never upload a frame from a previous clip as a reference (refs are only the
   character sheets, locations and props). Fixed blocking carries the joins: write the room map and
   everyone's places into every prompt and keep them identical clip to clip — a person on the right

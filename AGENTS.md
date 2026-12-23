@@ -18,6 +18,6 @@ Quick orientation:
 - `examples/bride-they-erased/` - one finished series, text artifacts only.
 
 Hard rules: never re-render unless a take is really bad; never open Comfy Desktop during a
-render; face refiner always off; 9:16 always; no music bed; at most 2 people per shot; never use
+render; face refiner off unless a clip is marked `face_refine: yes` (small/far faces); 9:16 always; no music bed; at most 2 people per shot; never use
 a previous clip's frame as a reference — each clip opens on a different shot/person/angle than
 the previous clip ended on, with fixed blocking between clips (DRAMA_SYSTEM 4.5B).

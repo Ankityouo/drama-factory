@@ -56,7 +56,7 @@ def check(root, ep, clips_expected):
         status = "ok" if not problems else "PROBLEM: " + "; ".join(problems)
         if problems and not all(p.startswith("missing ref files") for p in problems):
             bad += 1
-        print(f"{name}: {nrefs} refs, {words} words, {status}")
+        print(f"{name}: {nrefs} refs, {words} words{', face_refine' if c.get('face_refine') else ''}, {status}")
     return bad
 
 

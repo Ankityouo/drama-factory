@@ -25,7 +25,11 @@ def find_series(key):
 
 
 def load_clips(root, ep=None):
-    """{clip: {"dur": 15, "refs": [...], "prompt": "..."}} from video prompts\\Episode N.md."""
+    """{clip: {"dur": 15, "refs": [...], "face_refine": bool, "prompt": "..."}} from video prompts\\Episode N.md.
+
+    A clip block may carry an optional `face_refine: yes` line (under `refs:`): turn the workflow's
+    face refiner on for that clip only when a main face is small in frame (far from camera).
+    Default: off."""
     clips = {}
     folder = os.path.join(root, "video prompts")
     for fn in sorted(os.listdir(folder)):
@@ -40,7 +44,14 @@ def load_clips(root, ep=None):
             dur = float(re.search(r"^dur:\s*([\d.]+)", block, re.M).group(1))
             refs = [r.strip() for r in re.search(r"^refs:\s*(.+)$", block, re.M).group(1).split(",") if r.strip()]
             prompt = re.search(r"```text\n(.*?)\n```", block, re.S).group(1).strip()
-            clips[name] = {"dur": dur, "refs": refs, "prompt": prompt}
+            mf = re.search(r"^face_refine:\s*(\S+)\s*$", block, re.M)
+            face_refine = False
+            if mf:
+                v = mf.group(1).lower()
+                if v not in ("yes", "no", "true", "false"):
+                    raise SystemExit(f"{name}: face_refine must be yes or no, got {mf.group(1)!r}")
+                face_refine = v in ("yes", "true")
+            clips[name] = {"dur": dur, "refs": refs, "face_refine": face_refine, "prompt": prompt}
     return clips
 
 

@@ -98,7 +98,9 @@ def build(root, cfg, clip_name, clip, seed, take=None):
     api[g["duration"]]["inputs"]["value"] = float(clip["dur"])
     api[g["prompt"]]["inputs"]["value"] = clip["prompt"]
     api[g["seed"]]["inputs"]["noise_seed"] = seed
-    api[g["face"]]["inputs"]["value"] = False  # FACE REFINE off
+    # FACE REFINE: off by default; on only when the clip is marked `face_refine: yes` in the episode
+    # file (a main face is small in frame - wide shot, far from camera) or the series sets the default.
+    api[g["face"]]["inputs"]["value"] = bool(clip.get("face_refine") or cfg.get("face_refine"))
     if g.get("step2"):  # this graph is one file for both steps: false = make the draft video, true = latent-upscale a saved take (the take carries its own prompt + refs)
         api[g["step2"]]["inputs"]["value"] = take is not None
         if take is not None and g.get("take_load") in api:
