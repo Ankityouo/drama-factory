@@ -93,18 +93,19 @@ Every file below goes in the folder shown. Put them where your ComfyUI install e
 time, even when a node's switch is off.** Skip the variant rows you don't use: each DiT is
 ~20 GB and the full set is 110-130 GB.
 
-Your default path (graph `workflow_v3pika6_api.json` + ReCaVSR upscale + H3-Image references)
-is about **75 GB**. The v4 graph adds ~6 GB more (plus two unverified LoRAs).
+Your default path (graph `workflow_v4_api.json` — Singularity v1.3 — + ReCaVSR upscale +
+H3-Image references) is about **75 GB**. The Singularity V3 alternative graph
+(`workflow_v3pika6_api.json`) adds its ~20 GB DiT if you want it too.
 
 | File | Size | Needed for | Folder | Download | Status |
 |---|---|---|---|---|---|
 | `qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` | ~15 GB | **all** graphs + gen_ph3 | `models\text_encoders\` | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) | ✅ |
 | `minimax_h3_video_vae_int8_convrot.safetensors` | ~3 GB | **all** graphs | `models\vae\` | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors) | ✅ |
 | `minimax_h3_audio_vae_fp32.safetensors` | ~577 MB | **all** graphs (H3 generates audio) | `models\vae\` | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors) | ✅ |
-| `Minimax-h3_Singularity_ref2va_v3_pruned_int8.safetensors` | ~20 GB | **default graph** (v3pika6) | `models\diffusion_models\` | [DataifyResearch/Minimax-h3_Singularity_V3](https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3/resolve/main/Minimax-h3_Singularity_ref2va_v3_pruned_int8.safetensors) | ✅ |
+| `Minimax-h3_Singularity_ref2va_v3_pruned_int8.safetensors` | ~20 GB | alternative graph (v3pika6) — only if you select it in series.json | `models\diffusion_models\` | [DataifyResearch/Minimax-h3_Singularity_V3](https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3/resolve/main/Minimax-h3_Singularity_ref2va_v3_pruned_int8.safetensors) | ✅ |
 | `pika_h3_flex_ref2va_comfy_bf16.safetensors` | ~1.9 GB | **all** graphs | `models\loras\` | [Pika-Labs/Pika-H3-Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex/resolve/main/comfy/loras/pika_h3_flex_ref2va_comfy_bf16.safetensors) | ✅ |
 | `pika_h3_flex_fl2va_comfy_bf16.safetensors` | ~1.9 GB | referenced by graph slots | `models\loras\` | [Pika-Labs/Pika-H3-Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex/resolve/main/comfy/loras/pika_h3_flex_fl2va_comfy_bf16.safetensors) | ✅ |
-| `h3-realism-people-t2v-i2v-r2v.safetensors` | ~125 MB | **realistic** series (off for `style: 3d`) | `models\loras\` | [fal/MiniMax-H3-Realism-People-LoRA](https://huggingface.co/fal/MiniMax-H3-Realism-People-LoRA/resolve/main/h3-realism-people-t2v-i2v-r2v.safetensors) | ✅ |
+| `h3-realism-people-t2v-i2v-r2v.safetensors` | ~125 MB | v3pika6 alternative graph, realistic style (off for `style: 3d`); the default v4 graph keeps all EXTRA LORAs off as saved | `models\loras\` | [fal/MiniMax-H3-Realism-People-LoRA](https://huggingface.co/fal/MiniMax-H3-Realism-People-LoRA/resolve/main/h3-realism-people-t2v-i2v-r2v.safetensors) | ✅ |
 | `minimax_h3_singularity_v2_lora_avg_rank_351_bf16.safetensors` | ~3.15 GB | referenced by v3pika6 slots | `models\loras\` | [Kijai/MiniMax-H3-experimental](https://huggingface.co/Kijai/MiniMax-H3-experimental/resolve/main/loras/minimax_h3_singularity_v2_lora_avg_rank_351_bf16.safetensors) | ✅ |
 | `minimax_h3_latent_upscaler_3d_fp16.safetensors` | ~659 MB | referenced by v3pika6/v4 graphs (legacy path — current upscale is ReCaVSR) | `models\latent_upscale_models\` | [Konteni2/Minimax_h3_latent_Upscaler](https://huggingface.co/Konteni2/Minimax_h3_latent_Upscaler/resolve/main/minimax_h3_latent_upscaler_3d_fp16.safetensors) | ✅ |
 | `transformer_int8_convrot.safetensors` (ReCaVSR) | ~6 GB | **ReCaVSR upscale** (current path) | `models\recavsr\` | [PedroMarinhoDev/ReCaVSR-ComfyUI](https://huggingface.co/PedroMarinhoDev/ReCaVSR-ComfyUI/resolve/main/recavsr/transformer_int8_convrot.safetensors) | ✅ |
@@ -113,7 +114,7 @@ is about **75 GB**. The v4 graph adds ~6 GB more (plus two unverified LoRAs).
 | `minimax_h3_image_pruned_int8_convrot.safetensors` | ~20 GB | **gen_ph3** reference pictures (current) | `models\diffusion_models\` | [Comfy-Org/MiniMax-H3-Image](https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/main/diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors) | ✅ |
 | `minimax_h3_image_vae_fp16.safetensors` | ~1.1 GB | gen_ph3 | `models\vae\` | [Comfy-Org/MiniMax-H3-Image](https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/main/vae/minimax_h3_image_vae_fp16.safetensors) | ✅ |
 | `face_yolov8m.pt` | ~50 MB | referenced in graphs (face refine is OFF by rule — cheap insurance) | `models\ultralytics\bbox\` | [Bingsu/adetailer](https://huggingface.co/Bingsu/adetailer/resolve/main/face_yolov8m.pt) | ✅ |
-| `Minimax-h3_Singularity_ref2va_Pruned_v1.3_int8.safetensors` | ~20 GB | v4 graph (the example series uses it) | `models\diffusion_models\` | [WarmBloodAban/Minimax-h3_Singularity](https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity/resolve/main/Minimax-h3_Singularity_ref2va_Pruned_v1.3_int8.safetensors) | ✅ |
+| `Minimax-h3_Singularity_ref2va_Pruned_v1.3_int8.safetensors` | ~20 GB | **default graph** (v4 Singularity v1.3; the example series uses it too) | `models\diffusion_models\` | [WarmBloodAban/Minimax-h3_Singularity](https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity/resolve/main/Minimax-h3_Singularity_ref2va_Pruned_v1.3_int8.safetensors) | ✅ |
 | `minimax_h3_video_vae_fp16.safetensors` | ~5 GB | v4 graph (second VAE slot) | `models\vae\` | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors) | ✅ |
 | `Motion_Repair_V2.safetensors` | ~148 MB | v4 slots | `models\loras\` | [JOKER141/MiniMax-H3-General-Motion-Continuity-Repair](https://huggingface.co/JOKER141/MiniMax-H3-General-Motion-Continuity-Repair/resolve/main/Motion_Repair_V2.safetensors) | ✅ |
 | `MMH3-RealismSlider-V1.safetensors` | ~2.6 MB | v4 slots | `models\loras\` | [Kendrick222/RealismSliderH3](https://huggingface.co/Kendrick222/RealismSliderH3/resolve/main/MMH3-RealismSlider-V1.safetensors) | ✅ but ⚠️ low-trust repo (0 downloads, unknown license) |

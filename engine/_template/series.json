@@ -2,7 +2,7 @@
  "title": "__TITLE__",
  "code": "__CODE__",
  "style": "__STYLE__",
- "api": "workflow_v3pika6_api.json",
+ "api": "workflow_v4_api.json",
  "title_top": true,
  "title_end": 3.0,
  "subtitles": true,
@@ -28,6 +28,6 @@
  "upscale_multiple": 0.75,
  "upscale_tiles": false,
  "megapixels": 1.0,
- "mp_by_refs": true,
+ "mp_by_refs": false,
  "upscaler": "recavsr"
 }

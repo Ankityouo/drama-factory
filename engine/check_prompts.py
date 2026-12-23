@@ -42,6 +42,14 @@ def check(root, ep, clips_expected):
         missing = [r for r in c["refs"] if not os.path.exists(os.path.join(root, r))]
         if missing:
             problems.append("missing ref files: " + ", ".join(missing))
+        # DRAMA_SYSTEM 4.5B: never chain clips from a previous clip's frame - refs are only character
+        # sheets, locations and props, and every clip opens on a new shot, not a continued frame.
+        for r in c["refs"]:
+            rl = r.replace("\\", "/").lower()
+            if "continuity" in rl or "_last." in rl or rl.startswith("_work/"):
+                problems.append("previous-clip frame in refs (never upload a frame from another clip): " + r)
+        if "[keyframe completion]" in c["prompt"]:
+            problems.append("keyframe completion used: clips must open on a new shot, not continue a previous frame")
         pos = [c["prompt"].find(s) for s in SECTIONS]
         if any(p < 0 for p in pos) or pos != sorted(pos):
             problems.append("sections missing or out of order")

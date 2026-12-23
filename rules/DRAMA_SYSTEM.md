@@ -11,14 +11,14 @@ defaults differ (static camera, calm pacing), **section 4.4 of this file wins**.
 
 | Rule | Value |
 |---|---|
-| Video workflow | The current graph is `workflows\workflow_v3pika6_api.json` (Singularity V3 + Pika6, converted from the V3+Pika6 UI file with `engine\ui_to_api.py`): model `Minimax-h3_Singularity_ref2va_v3_pruned_int8.safetensors` + `pika_h3_flex_ref2va_comfy_bf16` LoRA 1.0, sol-attn tau 1.3, lcm 6-step Pika curve. The graph is driven by the `GRAPHS` map in `clip.py`; for a 3D-animated series the realism LoRA slot is turned off at build time (`style: 3d`), so no separate `_3d` copy is needed. Older graphs (Pika Flex, v4 Singularity) ship in `workflows\` and are selectable via series.json `"api"` |
+| Video workflow | The current graph is `workflows\workflow_v4_api.json` (the v4 SharpLockedUpscale graph with **Singularity v1.3**): model `Minimax-h3_Singularity_ref2va_Pruned_v1.3_int8.safetensors` + `pika_h3_flex_ref2va_comfy_bf16` LoRA 1.0 (always on), all EXTRA LORAs off exactly as saved, sol-attn tau 1.3, lcm 6-step Pika curve, used exactly as saved. The graph is driven by the `GRAPHS` map in `clip.py` (the default entry); for a 3D-animated series use `workflow_v4_api_3d.json`. The Singularity V3 + Pika6 graph (`workflow_v3pika6_api.json`) and the Pika Flex graph ship in `workflows\` and are selectable via series.json `"api"` |
 | Upscale + size | **ReCaVSR replaces the MiniMax H3 latent upscale**: `engine\recavsr.py SERIES CLIP` runs the `ReCaVSR AUTO Upscale Any Video` workflow as saved (`workflows\workflow_recavsr.json`, auto fit up to 4x / 3840 long side) on the checked step-1 preview. New videos are made at **1 megapixel** (series.json `"megapixels": 1.0`). Takes made before the switch are upscaled as they are, not recreated. Overrides the 0.5 MP and FINAL SIZE rows below |
 | Daylight | "Don't make too dark or night videos": bright day and golden hour, no night scenes |
 | Face refiner | **Never.** `9. FACE REFINE?` stays `false` |
 | Reference pictures | **P-H3-Image (MiniMax H3 image) at 8 MP** for every character sheet, location, prop and edit, run by `engine\gen_ph3.py SERIES` from `_work\refs_spec.json` (an item with `refs` is an edit). `gen_ph3.py` builds the MiniMax H3 Image t2i/edit graphs itself (matching the official `PH3_Text_to_Image_16GB.json` / `PH3_Edit_8_Images_16GB.json` workflows). Section 3's layouts and checks still apply; the Qwen Image 2.1 notes in 3.1 are history |
-| Speed | **Speed-first** (section 4.5): Episode 1 starts with the hit already happening in the first second, every episode starts the exact second the last one ended, and something new happens in every shot. A common failure mode: a boring, slow phase where people just swipe |
+| Speed | **Speed-first** (section 4.5): Episode 1 starts with the hit already happening in the first second, the story continues clip to clip with no time skips — but every clip opens on a different shot/person/angle than the previous clip ended on (section 4.5B) — and something new happens in every shot. A common failure mode: a boring, slow phase where people just swipe |
 | Aspect ratio | **9:16** vertical, always |
-| Video size | **0.5 megapixels** (544 x 960) for the new video (step 1), then upscale (step 2) |
+| Video size | **1 megapixel** (series.json `"megapixels": 1.0`) for the new video (step 1), then upscale (step 2). Every clip renders at 1 MP; only with `"mp_by_refs": true` in series.json do drafts with 5+ refs drop to 0.75 MP (low-RAM machines) |
 | Final size | Step 2 upscale to **1080p (1088 x 1920)**: the workflow's FINAL SIZE (node 242) multiple **0.75** (~20-35% faster than 1.0, only slightly softer than 1440p); episodes delivered as 1080 x 1920 |
 | Clip length | 15 s per clip |
 | Re-renders | **Never re-render a clip unless it is really bad** (section 7). The first take is used |
@@ -324,11 +324,25 @@ main character; in a live-action series a rich kid slaps the main character. Sto
    ("You scratched my car, you idiot!").
 3. The title is a small overlay at the top of the frame, never a card in front of the action.
 
-**B. Continuous run**
-1. Every episode's clip 1 picks up the exact frame where the previous episode's last clip stopped (same place, same
-   people, same emotion), already moving.
-2. Each clip ends in the middle of motion or on a sting that the next clip answers in its first shot.
-3. The whole series happens in one night in real time. A change of place happens by running/storming there, shown
+**B. Continuous story, new shot every clip**
+1. The story continues with no time skip: the next clip answers the previous clip's sting in its first shot
+   (same place, same people, same emotion), already moving.
+2. **Never continue the same frame.** Do not upload the previous clip's last frame — or any frame from a
+   previous clip — as a reference/context picture for the next clip: chained frames compound contrast,
+   exposure and drift a little more every round. Refs are only the character sheets, locations and props,
+   the same for every clip.
+3. **Every clip opens on a different shot than the previous clip ended on:** a different person, a
+   different shot size, a different angle, or a different subject (a prop insert, a hand, a doorway).
+   If a clip ends on a close-up of A, the next clip starts on B, a wide shot, or a new angle — never the
+   same framing. Plan the join in the prompt file: write each clip's end state, then write the next
+   clip's Shot 1 as a different shot that answers it.
+4. **Fixed blocking carries the continuity.** Positions never move between clips: write the room map into
+   every prompt (which side the sofa/table/door/console are on, who belongs on which side) and restate it
+   clip to clip — a person sitting on the right of the sofa in clip 1 is still on the right in clip 2.
+   Props keep their places until the shot that moves them, and the new place is then stated every clip
+   after. Keep wide/medium shots facing the same wall so the set never redesigns itself (4.3 rule 4).
+5. Each clip ends in the middle of motion or on a sting that the next clip answers in its first shot.
+6. The whole series happens in one night in real time. A change of place happens by running/storming there, shown
    as an arrival already in motion (bursting through a door), never as travel.
 
 **C. A new event every shot**
@@ -340,7 +354,8 @@ main character; in a live-action series a rich kid slaps the main character. Sto
 
 **D. Check before rendering** (in addition to 4.4 E)
 - [ ] Ep 1 shot 1 is the impact itself; the first line is in the first 1.5 s.
-- [ ] Clip 1 of every later episode continues the previous last shot directly.
+- [ ] Every clip opens on a different shot/person/angle than the previous clip ended on; no frame from a
+  previous clip is in `refs:`; blocking (room map, places, prop places) is identical in every clip.
 - [ ] Every shot adds a new event; no repeated beat; no pure reaction shot.
 
 ---
@@ -349,10 +364,12 @@ main character; in a live-action series a rich kid slaps the main character. Sto
 
 ### 5.1 The workflow
 
-> The current graph is `workflows\workflow_v3pika6_api.json` (Singularity V3 + Pika6, converted
-> from the UI file with `engine\ui_to_api.py`). The node numbers described below belong to the older Pika/v4
-> graphs; `clip.py`'s `GRAPHS` map holds the node ids for each workflow, so the description of *what* is set
-> (size, duration, prompt, seed, face refine off, save name, reference pictures) still applies.
+> The current graph is `workflows\workflow_v4_api.json` (the v4 SharpLockedUpscale graph with
+> Singularity v1.3, converted from `workflows\source\v4_singularity_ui.json` with `engine\ui_to_api.py`).
+> The node numbers described below belong to the older Pika/v4 graphs; `clip.py`'s `GRAPHS` map holds the
+> node ids for each workflow, so the description of *what* is set (size, duration, prompt, seed, face
+> refine off, save name, reference pictures) still applies. The Singularity V3 + Pika6 graph
+> (`workflow_v3pika6_api.json`) is selectable via series.json `"api"` but is not the default.
 
 `workflows\source\Pika_H3_Flex_9Images_3Video_3Audioggggggg.json` (Pika H3 Flex, "15 s safe version", by VYREK AI).
 **Use it for every clip of every series from now on**, **exactly as saved**. Mode stays
@@ -361,7 +378,7 @@ main character; in a live-action series a rich kid slaps the main character. Sto
 | Node | Title | Set to |
 |---|---|---|
 | 183 | 7. UPSCALE? | `false` = step 1 (make the new video + saved take), `true` = step 2 (upscale a take) |
-| 115 | 2. SIZE | **`9:16`, megapixels `0.5`**, multiple 32 (= 544 x 960) |
+| 115 | 2. SIZE | **`9:16`, megapixels `1.0`** (from series.json), multiple 32 |
 | 132 | 3. DURATION | `15` |
 | 138 | 4. PROMPT | the clip's prompt |
 | 149, 150, 154, 155, 300-304 | 1. Picture 1-9 | the clip's refs in order (unused ones left out) |
@@ -385,7 +402,7 @@ EXTRA LORAS, and leave `r34l1sm` out of prompts.
 
 ### 5.2 Two steps per clip
 
-1. **Step 1 (UPSCALE? = false):** makes the 544 x 960 video and saves the take to
+1. **Step 1 (UPSCALE? = false):** makes the 1 MP video and saves the take to
    `ComfyUI-Shared\output\h3_takes`. Check it (section 7).
 2. **Step 2 (UPSCALE? = true):** upscales that same take to 1088 x 1920 (FINAL SIZE 0.75). In Reference mode the upscale re-reads
    the pictures and the prompt, so step 2 must get **the same refs and prompt** as step 1 (clip.py does this).
@@ -401,8 +418,9 @@ EXTRA LORAS, and leave `r34l1sm` out of prompts.
 
 ### 5.4 Helper scripts (`engine\`)
 
-- `workflows\workflow_pika_api.json` is the API form of the Pika workflow (exported from the user's own run of the file,
-  identical to it apart from seed / UPSCALE? / take). The UI file is `workflows\source\Pika_H3_Flex_9Images_3Video_3Audioggggggg.json`.
+- `workflows\workflow_v4_api.json` is the current graph (v4 SharpLockedUpscale, Singularity v1.3), converted from
+  `workflows\source\v4_singularity_ui.json` with `engine\ui_to_api.py`. `workflow_v3pika6_api.json` (Singularity
+  V3 + Pika6) and `workflow_pika_api.json` (Pika H3 Flex) ship alongside it and are selectable via series.json `"api"`.
 - `clip.py SERIES s1|s2|api CLIP` queues step 1 / step 2 on it, saves the preview, a 2 fps QA sheet and a Whisper
   transcript. (`clip_v1_finalworkflow.py` is the old Finalworkflow_LowRes version, for old episodes only.)
 - `gen_images.py` sends Qwen Image 2.1 jobs from `_work\refs_spec.json`,

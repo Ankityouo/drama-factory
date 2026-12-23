@@ -1,15 +1,18 @@
-"""Render one clip with the Pika H3 Flex workflow (source UI file in workflows/source/).
+"""Render one clip with the series' configured H3 workflow (default: workflows/workflow_v4_api.json,
+the v4 SharpLockedUpscale graph with Singularity v1.3; selectable via series.json "api").
 
-The workflow is used exactly as saved. workflow_pika_api.json (workflows/) is its API form, taken from
-a run of that file in ComfyUI (identical apart from seed / STEP / take).
+The workflow is used exactly as saved. The API graph in workflows/ is the UI graph (workflows/source/)
+converted with ui_to_api.py (identical apart from the inputs set below).
 
 usage:
   python clip.py SERIES s1 E05_C01 [--seed N]   step 1: draft video (series.json megapixels), QA sheet + transcript
   python clip.py SERIES s2 E05_C01 [TAKE]       OLD H3 latent upscale - deprecated, recavsr.py replaces it
   python clip.py SERIES api E05_C01             write the step-1 API graph to _work\api_E05_C01.json (debug)
 
-Only these inputs change per clip: 7. UPSCALE? (STEP), 2. SIZE megapixels (0.5, 9:16), 3. DURATION, 4. PROMPT,
-Pictures 1-9, the seed and the take name. 9. FACE REFINE? stays false (rule: never use the face refiner).
+Only these inputs change per clip: 7. UPSCALE? (STEP), 2. SIZE megapixels (series.json, default 1.0),
+3. DURATION, 4. PROMPT, Pictures 1-9, the seed and the take name. 9. FACE REFINE? stays false (rule:
+never use the face refiner). Refs are always the character sheets, locations and props from the clip's
+prompt file - never a frame from a previous clip (DRAMA_SYSTEM 4.5B).
 The old Finalworkflow_LowRes graph is kept as clip_v1_finalworkflow.py.
 """
 import json
@@ -31,13 +34,13 @@ TAKES_DIR = os.path.join(comfy.OUTPUT_DIR, "h3_takes")
 PICTURES = ["149", "150", "154", "155", "300", "301", "302", "303", "304"]  # Picture 1..9
 REF_NODES = ["136", "295"]  # main reference node + upscale reference node (both get the same pictures)
 ASPECT = "9:16 (Portrait Widescreen)"
-MEGAPIXELS = 0.5  # 544 x 960 at 9:16
+MEGAPIXELS = 1.0  # every clip renders at 1 MP unless series.json says otherwise
 UPSCALE_MULTIPLE = 0.75  # step-2 final size: 0.75 = 1088 x 1920 (1.0 = 1440 x 2560)
 FFMPEG = "ffmpeg"
 
-# Node ids per workflow graph. The default entry drives the Pika/v4 graphs (workflow_pika_api.json,
-# workflow_v4_api.json, workflow_v4_api_3d.json and their copies); the named one drives the
-# MiniMax H3 Singularity V3 + Pika6 graph (current default).
+# Node ids per workflow graph. The default entry drives the Pika/v4 graphs (workflow_v4_api.json -
+# Singularity v1.3, the current default - workflow_pika_api.json, workflow_v4_api_3d.json and their
+# copies); the named one drives the MiniMax H3 Singularity V3 + Pika6 graph (selectable alternative).
 GRAPH_V4 = {"size": "115", "duration": "132", "prompt": "138", "seed": "129", "face": "206", "save": "92",
             "ref_nodes": ["136", "295"], "ref_prefix": "ref_images.ref_image_", "pictures": PICTURES,
             "legacy_cleanup": True}
@@ -45,7 +48,7 @@ GRAPHS = {
     "workflow_v3pika6_api.json": {
         "size": "25", "duration": "23", "prompt": "70", "seed": "30", "face": "144", "save": "43",
         "ref_nodes": ["26"], "ref_prefix": "ref_images.ref_image_", "pictures": ["27"],
-        "step2": "105", "realism_lora": "134", "legacy_cleanup": False,
+        "step2": "105", "take_load": "124", "realism_lora": "134", "legacy_cleanup": False,
     },
 }
 
@@ -67,10 +70,10 @@ def clip_mp(cfg, clip):
 
 
 def build(root, cfg, clip_name, clip, seed, take=None):
-    # series.json "api" picks the graph: e.g. workflow_v4_api.json = the v4 SharpLockedUpscale graph with
-    # Singularity v1.3, workflow_v3pika6_api.json = the Singularity V3 + Pika6 graph (current default).
-    # Default: the Pika H3 Flex graph.
-    api_file = cfg.get("api", "workflow_pika_api.json")
+    # series.json "api" picks the graph: workflow_v4_api.json = the v4 SharpLockedUpscale graph with
+    # Singularity v1.3 (current default), workflow_v3pika6_api.json = the Singularity V3 + Pika6 graph.
+    # Default: workflow_v4_api.json.
+    api_file = cfg.get("api", "workflow_v4_api.json")
     api = json.load(open(config.workflow_path(api_file), encoding="utf-8"))
     g = graph_for(api_file)
     refs = clip["refs"]
@@ -90,14 +93,16 @@ def build(root, cfg, clip_name, clip, seed, take=None):
         api.pop(pics[i], None)
         for r in g["ref_nodes"]:
             api[r]["inputs"].pop(g["ref_prefix"] + str(i), None)
-    api[g["size"]]["inputs"].update({"aspect_ratio": ASPECT, "megapixels": clip_mp(cfg, clip),
+    api[g["size"]]["inputs"].update({"aspect_ratio": cfg.get("aspect", ASPECT), "megapixels": clip_mp(cfg, clip),
                                      "multiple": 32})
     api[g["duration"]]["inputs"]["value"] = float(clip["dur"])
     api[g["prompt"]]["inputs"]["value"] = clip["prompt"]
     api[g["seed"]]["inputs"]["noise_seed"] = seed
     api[g["face"]]["inputs"]["value"] = False  # FACE REFINE off
-    if g.get("step2"):  # this graph is one file for both steps: false = make the draft video
-        api[g["step2"]]["inputs"]["value"] = False
+    if g.get("step2"):  # this graph is one file for both steps: false = make the draft video, true = latent-upscale a saved take (the take carries its own prompt + refs)
+        api[g["step2"]]["inputs"]["value"] = take is not None
+        if take is not None and g.get("take_load") in api:
+            api[g["take_load"]]["inputs"]["take"] = take
     if cfg.get("style") == "3d" and g.get("realism_lora") in api:  # 3D look: no realism LoRA
         for k, v in api[g["realism_lora"]]["inputs"].items():
             if k.startswith("lora_") and isinstance(v, dict):
@@ -225,7 +230,7 @@ def main():
         with open(os.path.join(work, "qa", f"{clip_name}_take{n}.json"), "w") as fh:
             json.dump(tr, fh, indent=1)
         cs["takes"].append({"take": take, "seed": seed, "preview": prev, "elapsed": round(el), "src": src,
-                            "workflow": "pika_h3_flex"})
+                            "workflow": os.path.basename(cfg.get("api", "workflow_v4_api.json"))})
         cs["chosen"] = take
         state_save(root, st)
         print(f"PREVIEW {prev}\nTAKE {take} SEED {seed} ({el/60:.1f} min)\nSHEET {sheet}", flush=True)
@@ -239,9 +244,15 @@ def main():
         if not take:
             raise SystemExit("no take for " + clip_name)
         src, el = run(build(root, cfg, clip_name, clip, 1, take=take))
+        if not os.path.exists(src):  # SaveVideo in step 2 may report a subfolder it did not use: find the file by name
+            hits = [os.path.join(dp, f) for dp, _dn, fn in os.walk(comfy.OUTPUT_DIR) for f in fn if f == os.path.basename(src)]
+            if hits:
+                src = max(hits, key=os.path.getmtime)
         dst = os.path.join(root, "clips", clip_name + ".mp4")
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copy2(src, dst)
-        cs["upscaled"] = {"take": take, "file": dst, "elapsed": round(el), "workflow": "pika_h3_flex"}
+        cs["upscaled"] = {"take": take, "file": dst, "elapsed": round(el),
+                          "workflow": os.path.basename(cfg.get("api", "workflow_v4_api.json"))}
         state_save(root, st)
         print(f"UPSCALED {dst} from {take} ({el/60:.1f} min)", flush=True)
         return

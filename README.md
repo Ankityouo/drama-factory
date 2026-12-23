@@ -24,8 +24,9 @@ and makes the thumbnails. You wake up to finished episodes.
 
 ## Requirements (honest)
 
-- Windows, an NVIDIA GPU with **16 GB+ VRAM** (the system was built around 16-17 GB; lower and
-  you'll fight OOM errors — `mp_by_refs` in series.json helps on smaller machines)
+- Windows, an NVIDIA GPU with **16 GB+ VRAM** (the system was built around 16-17 GB; every clip
+  renders at 1 MP — on smaller cards set `"mp_by_refs": true` in series.json to cap drafts
+  that carry many reference pictures)
 - ~100 GB free disk for the models
 - [ComfyUI](https://github.com/comfyanonymous/ComfyUI) + the models listed in [docs/setup.md](docs/setup.md)
 - Python 3.10+ and ffmpeg
@@ -67,7 +68,10 @@ Paste this to your agent (Claude Code / Codex / anything with a terminal):
    black so the video model takes the face only from the close-ups), locations, props.
 3. **Clip prompts** - six-section Ref2VA format, 4-5 shots per 15 s, 24-34 spoken words,
    no-glitch and energy rules (DRAMA_SYSTEM 4).
-4. **Render** - the ComfyUI graph (MiniMax H3 / Singularity V3 + Pika6) makes a draft at ~1 MP.
+4. **Render** - the ComfyUI graph (MiniMax H3 / Singularity v1.3 + Pika H3 Flex) makes a draft
+   at 1 MP. Continuity is written into the prompts, never chained from frames: each clip opens
+   on a different shot/person/angle than the previous clip ended on, with fixed blocking
+   (DRAMA_SYSTEM 4.5B).
 5. **QA** - faster-whisper transcribes every take; the driver compares it against the expected
    lines and re-rolls (max 3 takes) until every line is heard.
 6. **Upscale** - ReCaVSR to 1080p-class.

@@ -47,8 +47,13 @@ Write `<SERIES>\video prompts\Episode N.md`: one `## E01_C01` block per clip wit
 
 - Energy (4.4 E): starts mid-action, ends on a sting; 24-34 spoken words; nobody frozen;
   strong verbs; one raised voice or hard physical beat per clip.
-- Speed-first (4.5 D): Ep 1 shot 1 is the impact; first line within 1.5 s; every episode picks
-  up the exact second the last one ended; a new event in every shot.
+- Speed-first (4.5 D): Ep 1 shot 1 is the impact; first line within 1.5 s; the story continues
+  clip to clip with no time skips, but every clip opens on a different shot/person/angle than the
+  previous clip ended on; a new event in every shot.
+- Continuity (4.5 B): never upload a frame from a previous clip as a reference (refs are only the
+  character sheets, locations and props). Fixed blocking carries the joins: write the room map and
+  everyone's places into every prompt and keep them identical clip to clip — a person on the right
+  of the sofa in clip 1 is still on the right in clip 2.
 - No-glitch (4.3): at most 2 people in a shot, one camera move per shot, contact spelled out,
   look anchors restated after every cut.
 

@@ -34,8 +34,9 @@ standard folders. Then:
   Episode 1's first second is the event itself (DRAMA_SYSTEM 4.5). At most 3 named characters
   per clip, distinct outfit colours.
 - Fill `series.json`: episode names, then thumbnails (clip, second, hook line) once clips exist.
-- `style`: `realistic` for live-action (realism LoRA on; `r34l1sm` trigger word in prompts),
-  `3d` for animation.
+- `style`: `realistic` for live-action (prompts start with the `r34l1sm` trigger word),
+  `3d` for animation (the template's `workflow_v4_api_3d.json` graph handles it; the default
+  graph is `workflow_v4_api.json` — Singularity v1.3 — set via series.json `"api"`).
 
 ## 2. Reference pictures
 
@@ -55,6 +56,12 @@ standard folders. Then:
 - Write `<SERIES>\video prompts\Episode N.md` in the six-section Ref2VA format from
   `rules/MINIMAX_H3_PROMPT_GUIDE.md`, obeying DRAMA_SYSTEM section 4 (shot plan, word budget
   24-34, no-glitch rules 4.3, energy 4.4, speed-first 4.5). Dialogue in `<d>[English] ...</d>`.
+- Continuity between clips (DRAMA_SYSTEM 4.5B): never upload a frame from a previous clip as a
+  reference — chained frames compound contrast and drift every round. Every clip opens on a
+  different shot/person/angle than the previous clip ended on (plan each clip's end state, then
+  write the next Shot 1 as a different shot that answers it). Fixed blocking carries continuity:
+  restate the room map and everyone's places — and prop places — in every prompt, identical clip
+  to clip (a person on the right of the sofa in clip 1 stays on the right in clip 2).
 - Run the mechanical checker; it must print `ALL GOOD` before any render:
 
 ```bash
@@ -101,6 +108,8 @@ the legacy graph (old episodes only).
 - Never open Comfy Desktop while a render runs - it kills the headless server.
 - Never edit `_work\state.json` while a `clip.py` job runs.
 - Face refiner always `false`. No music bed. 9:16 always.
+- Never use a frame from a previous clip as a reference; each clip opens on a different
+  shot/person/angle than the previous clip ended on (DRAMA_SYSTEM 4.5B).
 - At most 2 people in a shot, at most 3 named characters per clip (DRAMA_SYSTEM 4.3).
 
 ## Command reference

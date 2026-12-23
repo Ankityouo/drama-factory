@@ -32,7 +32,7 @@ def load():
     cfg["comfy_shared_dir"] = _default_shared_dir()
     path = os.environ.get("DRAMA_CONFIG") or os.path.join(REPO_ROOT, "config.json")
     if os.path.exists(path):
-        with open(path, encoding="utf-8") as fh:
+        with open(path, encoding="utf-8-sig") as fh:  # utf-8-sig: also tolerates a BOM (PowerShell Out-File writes one)
             cfg.update(json.load(fh))
     if not cfg.get("workspace_root"):
         cfg["workspace_root"] = REPO_ROOT

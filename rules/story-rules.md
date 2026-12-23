@@ -21,8 +21,11 @@ Details for 6 and 7: DRAMA_SYSTEM.md section 4.4.
 ## Speed first
 13. THE HIT IS ALREADY HAPPENING: Episode 1's first second is the event itself (a slap landing, a monster lunging, a
     car door flung into someone), never the build-up. No arriving, no establishing, no "meanwhile".
-14. ONE CONTINUOUS RUN: every episode starts the exact second the previous one ended, in the middle of the same
-    moment. The story moves forward in real time; no time skips, no recaps.
+14. ONE CONTINUOUS STORY, NEW SHOT EVERY CLIP: no time skips, no recaps — each clip answers the previous
+    clip's sting from its first shot — but never continue the same frame: every clip opens on a different
+    person, shot size, angle or subject than the previous clip ended on, and no frame from a previous clip
+    is ever uploaded as a reference (chained frames compound contrast every round). Continuity is fixed
+    blocking instead: people, furniture and props keep the same places in every clip.
 15. A NEW EVENT EVERY SHOT: every 3 s shot adds something new (a hit, a grab, a reveal, a threat, a new person bursting
     in, an escape, a phone ringing with bad news). If a shot only repeats a feeling, cut it.
 16. STAKES CLIMB EVERY CLIP: a job, then freedom, then a life. Each clip's sting is bigger than the last.

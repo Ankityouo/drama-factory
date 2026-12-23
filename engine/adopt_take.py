@@ -25,7 +25,8 @@ take = m.group(1) if m else f"{cfg['code']}_{CLIP}_take{n}"
 C.qa_sheet(prev, os.path.join(work, "qa", f"{CLIP}_take{n}.jpg"))
 tr = C.transcribe(prev)
 json.dump(tr, open(os.path.join(work, "qa", f"{CLIP}_take{n}.json"), "w"), indent=1)
-cs["takes"].append({"take": take, "seed": None, "preview": prev, "workflow": "v3pika6"})
+cs["takes"].append({"take": take, "seed": None, "preview": prev,
+                    "workflow": os.path.basename(cfg.get("api", "workflow_v4_api.json"))})
 cs["chosen"] = take
 C.state_save(root, st)
 clips = load_clips(root, int(CLIP[1:3]))

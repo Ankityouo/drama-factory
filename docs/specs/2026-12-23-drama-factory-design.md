@@ -104,8 +104,8 @@ drama-factory/                      (local: C:\drama-factory)
 │   ├── _template/                  RECREATED (series.json, Full Series.md skeleton, folders)
 │   └── requirements.txt            faster-whisper (+ audited imports)
 ├── workflows/
-│   ├── workflow_v3pika6_api.json   current production graph
-│   ├── workflow_v4_api.json  workflow_v4_api_3d.json
+│   ├── workflow_v4_api.json        current production graph (Singularity v1.3)
+│   ├── workflow_v4_api_3d.json  workflow_v3pika6_api.json (alternative)
 │   ├── workflow_recavsr.json
 │   ├── workflow_pika_api.json
 │   └── source/                     the user's UI .json files these were converted from
@@ -159,7 +159,7 @@ drama-factory/                      (local: C:\drama-factory)
     spoken-word budget); the skill runs it before every night run.
 13. **Builder-check decisions accepted**: bundle `_reference\character_sheet_example.webp` into
     `rules/` and fix DRAMA_SYSTEM 3.2's link; `_template` `series.json` carries every field the
-    engine reads (`api` defaults to `workflow_v3pika6_api.json`, plus title_top, subtitles,
+    engine reads (`api` defaults to `workflow_v4_api.json` — Singularity v1.3, plus title_top, subtitles,
     time_captions, end_hold, finale_hold, thumbnails, upscale_multiple/upscale_tiles,
     megapixels, mp_by_refs, upscaler); `workflows/source/` is assemblable from existing files;
     fix `night_run.py`'s silent thumbnail failure (`thumbs.py` KeyError yet "Episode N: DONE");
