@@ -1,0 +1,2058 @@
+{
+ "92": {
+  "inputs": {
+   "filename_prefix": [
+    "188",
+    0
+   ],
+   "format": "mp4",
+   "format.codec": "h264",
+   "format.codec.encoding": "re-encode",
+   "format.codec.encoding.crf": 9.0,
+   "codec": "auto",
+   "video": [
+    "239",
+    0
+   ]
+  },
+  "class_type": "SaveVideo",
+  "_meta": {
+   "title": "VIDEO OUT (new video, or the upscaled version)",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "115": {
+  "inputs": {
+   "aspect_ratio": "9:16 (Portrait Widescreen)",
+   "megapixels": 0.5,
+   "multiple": 32
+  },
+  "class_type": "ResolutionSelector",
+  "_meta": {
+   "title": "2. SIZE - megapixels (see MEGAPIXEL table)",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "119": {
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "Video VAE",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "120": {
+  "inputs": {
+   "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "Audio VAE",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "121": {
+  "inputs": {
+   "samples": [
+    "125",
+    0
+   ],
+   "vae": [
+    "120",
+    0
+   ]
+  },
+  "class_type": "VAEDecodeAudio",
+  "_meta": {
+   "title": "VAE Decode Audio",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "122": {
+  "inputs": {
+   "samples": [
+    "125",
+    0
+   ],
+   "vae": [
+    "119",
+    0
+   ]
+  },
+  "class_type": "VAEDecode",
+  "_meta": {
+   "title": "VAE Decode",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "123": {
+  "inputs": {
+   "sampler_name": "lcm"
+  },
+  "class_type": "KSamplerSelect",
+  "_meta": {
+   "title": "Sampler - lcm (Pika setting, keep)",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "125": {
+  "inputs": {
+   "noise": [
+    "129",
+    0
+   ],
+   "guider": [
+    "126",
+    0
+   ],
+   "sampler": [
+    "123",
+    0
+   ],
+   "sigmas": [
+    "147",
+    0
+   ],
+   "latent_image": [
+    "205",
+    0
+   ]
+  },
+  "class_type": "SamplerCustomAdvanced",
+  "_meta": {
+   "title": "SamplerCustomAdvanced",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "126": {
+  "inputs": {
+   "model": [
+    "152",
+    0
+   ],
+   "conditioning": [
+    "204",
+    0
+   ]
+  },
+  "class_type": "BasicGuider",
+  "_meta": {
+   "title": "Basic Guider",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "127": {
+  "inputs": {
+   "unet_name": "Minimax-h3_Singularity_ref2va_Pruned_v1.3_int8.safetensors",
+   "weight_dtype": "default"
+  },
+  "class_type": "UNETLoader",
+  "_meta": {
+   "title": "MiniMax-H3 base (int8)",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "128": {
+  "inputs": {
+   "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+   "type": "minimax",
+   "device": "default"
+  },
+  "class_type": "CLIPLoader",
+  "_meta": {
+   "title": "Text encoder",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "129": {
+  "inputs": {
+   "noise_seed": 768790716574951
+  },
+  "class_type": "RandomNoise",
+  "_meta": {
+   "title": "Seed (new random video every run)",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "130": {
+  "inputs": {
+   "fps": 24.0,
+   "bit_depth": 8,
+   "color_space": "sRGB",
+   "chroma_subsampling": "420",
+   "codec": "none",
+   "images": [
+    "219",
+    0
+   ],
+   "audio": [
+    "121",
+    0
+   ]
+  },
+  "class_type": "CreateVideo",
+  "_meta": {
+   "title": "Create Video",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "131": {
+  "inputs": {
+   "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+   "values.a": [
+    "132",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Math Expression",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "132": {
+  "inputs": {
+   "value": 15.0
+  },
+  "class_type": "PrimitiveFloat",
+  "_meta": {
+   "title": "3. DURATION (seconds, 5-15)",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "136": {
+  "inputs": {
+   "prompt": [
+    "138",
+    0
+   ],
+   "width": [
+    "115",
+    0
+   ],
+   "height": [
+    "115",
+    1
+   ],
+   "length": [
+    "131",
+    1
+   ],
+   "ref_image_size": "match",
+   "clip": [
+    "128",
+    0
+   ],
+   "vae": [
+    "119",
+    0
+   ],
+   "audio_vae": [
+    "120",
+    0
+   ],
+   "ref_images.ref_image_0": [
+    "149",
+    0
+   ],
+   "ref_images.ref_image_1": [
+    "150",
+    0
+   ],
+   "ref_images.ref_image_2": [
+    "154",
+    0
+   ],
+   "ref_images.ref_image_3": [
+    "155",
+    0
+   ],
+   "ref_images.ref_image_4": [
+    "300",
+    0
+   ]
+  },
+  "class_type": "MiniMaxH3ReferenceToVideo",
+  "_meta": {
+   "title": "MiniMax H3 Reference to Video",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "138": {
+  "inputs": {
+   "value": "r34l1sm\nsubject_definitions:\n<Subject 1> is the adult woman in <Picture 1> and <Picture 2>, with fair warm skin, a soft oval face, hazel-green eyes, light freckles across her nose and cheeks, natural soft-pink lips without makeup and chestnut-brown hair pulled back in a neat low bun, wearing a black long-sleeve knee-length maid dress with a crisp white rounded collar, a crisp white half apron tied at the waist, sheer black tights and black flat shoes. Her face and body shape are kept exactly as in <Picture 1>.\n<Subject 2> is the elderly man in <Picture 3> and <Picture 4>, with weathered lightly tanned skin with deep smile lines, kind pale-blue eyes, short neatly combed white hair and a short neat white beard, wearing an elegant tailored charcoal-grey three-piece suit with a matching waistcoat, a crisp white dress shirt, a dark navy silk tie and polished black shoes. His face and body shape are kept exactly as in <Picture 3>.\n<Subject 3> is the luxury private hospital suite in Manhattan in <Picture 5>: a modern hospital bed with crisp white sheets and two white pillows, its head raised, against a warm wood-panelled wall, a tall window on the right with the city in soft daylight, a cream leather armchair at the left side of the bed and a small side table with one glass of water on the right.\n<Picture 1> is a character sheet for <Subject 1>, with three head-and-shoulders portraits in the top row and two full-body views in the bottom row, on a light-grey studio background. Do not carry over the light-grey studio background or the panel layout of <Picture 1>.\n<Picture 2> is a close head-and-shoulders portrait of <Subject 1> on a light-grey studio background. Do not carry over the light-grey background of <Picture 2>.\n<Picture 3> is a character sheet for <Subject 2>, with three head-and-shoulders portraits in the top row and two full-body views in the bottom row, on a light-grey studio background. Do not carry over the light-grey studio background or the panel layout of <Picture 3>.\n<Picture 4> is a close head-and-shoulders portrait of <Subject 2> on a light-grey studio background. It is used for the face only; the clothes follow <Picture 3>. Do not carry over the light-grey background of <Picture 4>.\n<Picture 5> is an empty location photo of <Subject 3>, seen facing the bed. The people in the video are placed into this location.\n\nsummary:\n[reference generation] The target video is a four-shot photorealistic drama scene in <Subject 3>. <Subject 1>, hurt, tells <Subject 2> he lied to her; he explains he had to know if anyone in that house was honest, and that only one person was: her.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3], [Shot 4]): fully_preserved - the face, skin tone, body shape, hair and the clothes described above are retained.\n<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 4]): fully_preserved - the face, skin tone, body shape, hair and the clothes described above are retained.\n<Subject 3> (appears in every shot): fully_preserved - the room, its furniture, materials and light are retained.\n<Picture 1> (character sheet for <Subject 1>): partially_preserved - the character design is used, while the grey background and panel layout are discarded.\n<Picture 2> (portrait of <Subject 1>): partially_preserved - the face is used, while the grey background is discarded.\n<Picture 3> (character sheet for <Subject 2>): partially_preserved - the character design is used, while the grey background and panel layout are discarded.\n<Picture 4> (portrait of <Subject 2>): partially_preserved - the face is used, while the grey background is discarded.\n<Picture 5> (location photo for <Subject 3>): partially_preserved - the location is used as the setting.\n\ndetailed_description:\nThe target video is a photorealistic live-action American drama film shot on a large-sensor cinema camera with 35 mm, 50 mm and 85 mm lenses, with natural skin texture with fine pores, real hair strands, detailed fabric weave, shallow depth of field, sharp focus on the faces and a rich, polished Hollywood colour grade. The scene takes place in <Subject 3>. Soft warm daylight from the tall window on the right is the only light source, and light levels stay steady throughout the video.\n\n[Shot 1] A medium shot faces the hospital bed, and the camera holds a static shot. <Subject 2>, the elderly man with the short white beard and the charcoal-grey three-piece suit, sits upright in the bed against the pillows. <Subject 1>, the young woman with the chestnut-brown low bun, the black maid dress and the white apron, stands at the left side of the bed, facing right, her arms folded across her chest. <Subject 1> (S1), the young woman with a soft, warm, clear mid-pitched American voice, says in a hurt voice, <d>[English] You lied to me.</d> She closes her lips.\n\n[Shot 2] At 00:04.000, the shot cuts to a medium close-up of <Subject 2>, with the blurred bright window behind him, and the camera holds a static shot. <Subject 2>, short white hair, short white beard and pale-blue eyes, looks up at <Subject 1>, off-screen at the left, his hands folded on his lap. <Subject 2> (S2), the old man with a deep, gentle, slightly gravelly American voice, says gently, <d>[English] I had to know who in that house was honest.</d> He closes his lips.\n\n[Shot 3] At 00:09.000, the shot cuts to a medium close-up of <Subject 1>, with the blurred wood-panelled wall behind her, and the camera holds a static shot. <Subject 1>, hazel-green eyes shining, freckles, unfolds her arms slowly, her hands dropping to her sides. <Subject 1> (S1) says quietly, <d>[English] And?</d> She closes her lips.\n\n[Shot 4] At 00:11.500, the shot cuts to a close-up of <Subject 2>, and the camera holds a static shot. <Subject 2> looks at <Subject 1>, off-screen at the left, and a warm small smile appears under his white beard. <Subject 2> (S2) says softly, <d>[English] Only one. You.</d> He closes his lips.\n\noverall_soundscape:\nThe quiet hum of the private hospital room and faint city traffic far below.\n\nnon_diegetic_music:\nThere is no music.\n"
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "4. PROMPT - name your refs as <Picture 1>..<Picture 9>, <Video 1>.., <Audio 1>..",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "145": {
+  "inputs": {
+   "lora_name": "pika_h3_flex_ref2va_comfy_bf16.safetensors",
+   "strength_model": 1.0,
+   "model": [
+    "127",
+    0
+   ]
+  },
+  "class_type": "LoraLoaderModelOnly",
+  "_meta": {
+   "title": "Pika H3 Flex LoRA (ref2va) - 1.0, always on",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "147": {
+  "inputs": {
+   "sigmas": "1.0, 0.972973, 0.923077, 0.8, 0.571429, 0.333333, 0.0"
+  },
+  "class_type": "ManualSigmas",
+  "_meta": {
+   "title": "6. STEPS - 8 steps (paste a line from the STEPS table)"
+  }
+ },
+ "149": {
+  "inputs": {
+   "image": "01_Elena.png"
+  },
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "1. Picture 1"
+  }
+ },
+ "150": {
+  "inputs": {
+   "image": "01f_Elena_Face.png"
+  },
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "1. Picture 2"
+  }
+ },
+ "151": {
+  "inputs": {
+   "attention": "comfy kitchen attention",
+   "model": [
+    "157",
+    0
+   ]
+  },
+  "class_type": "ModelAttentionBackend",
+  "_meta": {
+   "title": "Speed - INT8 attention (leave alone)"
+  }
+ },
+ "152": {
+  "inputs": {
+   "selection": "sol-attn",
+   "selection.tau": 1.3,
+   "start_percent": 0.2,
+   "end_percent": 1.0,
+   "dense_blocks": "",
+   "min_tokens": 8192,
+   "extra_tokens": 256,
+   "sink_conditioning": "exact_kv_and_rows",
+   "verbose": false,
+   "model": [
+    "151",
+    0
+   ]
+  },
+  "class_type": "BlockSparseAttention",
+  "_meta": {
+   "title": "Speed - sparse attention (leave alone)"
+  }
+ },
+ "154": {
+  "inputs": {
+   "image": "03b_Henry_Suit.png"
+  },
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "1. Picture 3"
+  }
+ },
+ "155": {
+  "inputs": {
+   "image": "03f_Walt_Face.png"
+  },
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "1. Picture 4"
+  }
+ },
+ "156": {
+  "inputs": {},
+  "class_type": "PixaromaRunTimer",
+  "_meta": {
+   "title": "Run Timer Pixaroma",
+   "aux_id": "pixaroma/ComfyUI-Pixaroma",
+   "ver": "428cd6470b411eb56ba196d6b1543acd71426043"
+  }
+ },
+ "157": {
+  "inputs": {
+   "PowerLoraLoaderHeaderWidget": {
+    "type": "PowerLoraLoaderHeaderWidget"
+   },
+   "lora_1": {
+    "on": false,
+    "lora": "h3-realism-people-t2v-i2v-r2v.safetensors",
+    "strength": 0.8
+   },
+   "lora_2": {
+    "on": false,
+    "lora": "minimax_h3_ref2v_lightx2v_turbo_4step_v0.1_resized_avg_rank_20_bf16.safetensors",
+    "strength": 1
+   },
+   "lora_3": {
+    "on": false,
+    "lora": "minimax_h3_taomate_3step_lora_avg_rank_19_bf16.safetensors",
+    "strength": 1
+   },
+   "lora_4": {
+    "on": false,
+    "lora": "Motion_Repair_V2.safetensors",
+    "strength": 0.9
+   },
+   "lora_5": {
+    "on": false,
+    "lora": "MMH3-RealismSlider-V1.safetensors",
+    "strength": 1
+   },
+   "\u2795 Add Lora": "",
+   "model": [
+    "203",
+    0
+   ]
+  },
+  "class_type": "Power Lora Loader (rgthree)",
+  "_meta": {
+   "title": "5. EXTRA LORAS - click \"+ Add Lora\" (Pika LoRA is already on)"
+  }
+ },
+ "160": {
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "Upscale: Video VAE (fp16)"
+  }
+ },
+ "176": {
+  "inputs": {
+   "fps": 24.0,
+   "bit_depth": "auto",
+   "color_space": "sRGB",
+   "chroma_subsampling": "420",
+   "codec": "none",
+   "images": [
+    "258",
+    0
+   ],
+   "audio": [
+    "186",
+    0
+   ]
+  },
+  "class_type": "CreateVideo",
+  "_meta": {
+   "title": "Create video (24 fps)"
+  }
+ },
+ "183": {
+  "inputs": {
+   "value": false
+  },
+  "class_type": "PrimitiveBoolean",
+  "_meta": {
+   "title": "7. UPSCALE? press R  to refresh the list after creating new video"
+  }
+ },
+ "184": {
+  "inputs": {
+   "take_prefix": "PikaH3",
+   "latent": [
+    "221",
+    0
+   ],
+   "conditioning": [
+    "204",
+    0
+   ]
+  },
+  "class_type": "H3TakeSave",
+  "_meta": {
+   "title": "Keep this video (for the upscale)"
+  }
+ },
+ "185": {
+  "inputs": {
+   "take": "latest"
+  },
+  "class_type": "H3TakeLoad",
+  "_meta": {
+   "title": "8. WHICH VIDEO TO UPSCALE (latest = the one you just made)"
+  }
+ },
+ "186": {
+  "inputs": {
+   "samples": [
+    "222",
+    0
+   ],
+   "vae": [
+    "120",
+    0
+   ]
+  },
+  "class_type": "VAEDecodeAudio",
+  "_meta": {
+   "title": "Last video audio"
+  }
+ },
+ "187": {
+  "inputs": {
+   "switch": [
+    "183",
+    0
+   ],
+   "on_false": [
+    "130",
+    0
+   ],
+   "on_true": [
+    "176",
+    0
+   ]
+  },
+  "class_type": "ComfySwitchNode",
+  "_meta": {
+   "title": "Video: new or upscaled"
+  }
+ },
+ "188": {
+  "inputs": {
+   "switch": [
+    "183",
+    0
+   ],
+   "on_false": [
+    "184",
+    2
+   ],
+   "on_true": [
+    "185",
+    5
+   ]
+  },
+  "class_type": "ComfySwitchNode",
+  "_meta": {
+   "title": "File name: new or upscaled"
+  }
+ },
+ "191": {
+  "inputs": {
+   "lora_name": "pika_h3_flex_fl2va_comfy_bf16.safetensors",
+   "strength_model": 1.0,
+   "model": [
+    "127",
+    0
+   ]
+  },
+  "class_type": "LoraLoaderModelOnly",
+  "_meta": {
+   "title": "Pika H3 Flex LoRA (text to video) - 1.0"
+  }
+ },
+ "192": {
+  "inputs": {
+   "prompt": [
+    "138",
+    0
+   ],
+   "width": [
+    "115",
+    0
+   ],
+   "height": [
+    "115",
+    1
+   ],
+   "length": [
+    "131",
+    1
+   ],
+   "clip": [
+    "128",
+    0
+   ],
+   "vae": [
+    "119",
+    0
+   ]
+  },
+  "class_type": "MiniMaxH3ImageToVideo",
+  "_meta": {
+   "title": "Text to video"
+  }
+ },
+ "196": {
+  "inputs": {
+   "choice": "Reference to video",
+   "index": 0,
+   "option1": "Reference to video",
+   "option2": "Text to video",
+   "option3": "Frame to video",
+   "option4": ""
+  },
+  "class_type": "CustomCombo",
+  "_meta": {
+   "title": "MODE - pick what to make"
+  }
+ },
+ "199": {
+  "inputs": {
+   "value": false
+  },
+  "class_type": "PrimitiveBoolean",
+  "_meta": {
+   "title": "USE LAST FRAME? (Frame to video only)"
+  }
+ },
+ "201": {
+  "inputs": {
+   "switch": [
+    "199",
+    0
+   ]
+  },
+  "class_type": "ComfySwitchNode",
+  "_meta": {
+   "title": "last frame on/off"
+  }
+ },
+ "202": {
+  "inputs": {
+   "prompt": [
+    "138",
+    0
+   ],
+   "width": [
+    "115",
+    0
+   ],
+   "height": [
+    "115",
+    1
+   ],
+   "length": [
+    "131",
+    1
+   ],
+   "clip": [
+    "128",
+    0
+   ],
+   "vae": [
+    "119",
+    0
+   ],
+   "last_frame": [
+    "201",
+    0
+   ]
+  },
+  "class_type": "MiniMaxH3ImageToVideo",
+  "_meta": {
+   "title": "Frame to video"
+  }
+ },
+ "203": {
+  "inputs": {
+   "index": [
+    "196",
+    1
+   ],
+   "value0": [
+    "145",
+    0
+   ],
+   "value1": [
+    "191",
+    0
+   ],
+   "value2": [
+    "191",
+    0
+   ]
+  },
+  "class_type": "easy anythingIndexSwitch",
+  "_meta": {
+   "title": "Mode: LoRA"
+  }
+ },
+ "204": {
+  "inputs": {
+   "index": [
+    "196",
+    1
+   ],
+   "value0": [
+    "136",
+    0
+   ],
+   "value1": [
+    "192",
+    0
+   ],
+   "value2": [
+    "202",
+    0
+   ]
+  },
+  "class_type": "easy anythingIndexSwitch",
+  "_meta": {
+   "title": "Mode: conditioning"
+  }
+ },
+ "205": {
+  "inputs": {
+   "index": [
+    "196",
+    1
+   ],
+   "value0": [
+    "136",
+    1
+   ],
+   "value1": [
+    "192",
+    1
+   ],
+   "value2": [
+    "202",
+    1
+   ]
+  },
+  "class_type": "easy anythingIndexSwitch",
+  "_meta": {
+   "title": "Mode: latent"
+  }
+ },
+ "206": {
+  "inputs": {
+   "value": false
+  },
+  "class_type": "PrimitiveBoolean",
+  "_meta": {
+   "title": "9. FACE REFINE? true = fix small faces on the new video (then upscale keeps them)"
+  }
+ },
+ "208": {
+  "inputs": {
+   "detector": "face_yolov8m.pt",
+   "confidence": 0.35,
+   "crop_factor": 3.0,
+   "canvas_width": [
+    "275",
+    0
+   ],
+   "canvas_height": [
+    "275",
+    0
+   ],
+   "canvas_mode": "manual",
+   "smooth_window": 21,
+   "size_smooth_window": 51,
+   "smooth_method": "gaussian",
+   "size_mode": "per_frame",
+   "identity_track": false,
+   "identity_threshold": 0.28,
+   "select": "largest_face",
+   "fallback_detector": "none",
+   "fallback_head_frac": 0.5,
+   "select_index": 0,
+   "identity_model": "insightface",
+   "cut_detection": "auto (pyscenedetect)",
+   "cut_threshold": 3.0,
+   "absent_shots": "off",
+   "X": 0,
+   "Y": 0,
+   "frame_index": 0,
+   "images": [
+    "122",
+    0
+   ]
+  },
+  "class_type": "H3FaceTrackCrop",
+  "_meta": {
+   "title": "Face 1: find + crop the largest face in each shot (crop_factor 3 = face fills 1/3)"
+  }
+ },
+ "209": {
+  "inputs": {
+   "prompt": [
+    "138",
+    0
+   ],
+   "width": [
+    "208",
+    4
+   ],
+   "height": [
+    "208",
+    5
+   ],
+   "length": [
+    "208",
+    6
+   ],
+   "clip": [
+    "128",
+    0
+   ],
+   "vae": [
+    "119",
+    0
+   ]
+  },
+  "class_type": "MiniMaxH3ImageToVideo",
+  "_meta": {
+   "title": "Face pass prompt (Frame to video only)"
+  }
+ },
+ "210": {
+  "inputs": {
+   "av_latent": [
+    "261",
+    0
+   ],
+   "images": [
+    "208",
+    0
+   ],
+   "vae": [
+    "119",
+    0
+   ]
+  },
+  "class_type": "H3InjectVideoLatent",
+  "_meta": {
+   "title": "Face 1: crops -> latent"
+  }
+ },
+ "211": {
+  "inputs": {
+   "denoise_multiplier_small_face": 1.0,
+   "denoise_multiplier_large_face": 0.5,
+   "scale_mode": "absolute_px",
+   "face_px_small": 90.0,
+   "face_px_large": 180.0,
+   "gamma": 1.0,
+   "smooth_frames": 9,
+   "model": [
+    "152",
+    0
+   ],
+   "av_latent": [
+    "210",
+    0
+   ],
+   "transform": [
+    "259",
+    0
+   ]
+  },
+  "class_type": "H3PerFrameDenoise",
+  "_meta": {
+   "title": "Face 1: faces up to 90 px get the full re-draw"
+  }
+ },
+ "212": {
+  "inputs": {
+   "sigmas": "0.571429, 0.333333, 0.196721, 0.0"
+  },
+  "class_type": "ManualSigmas",
+  "_meta": {
+   "title": "FACE REFINE STRENGTH - sigmas on the Pika curve (see HOW TO USE)"
+  }
+ },
+ "213": {
+  "inputs": {
+   "noise_seed": 42
+  },
+  "class_type": "RandomNoise",
+  "_meta": {
+   "title": "Face noise (fixed)"
+  }
+ },
+ "214": {
+  "inputs": {
+   "sampler_name": "lcm"
+  },
+  "class_type": "KSamplerSelect",
+  "_meta": {
+   "title": "lcm (Pika)"
+  }
+ },
+ "215": {
+  "inputs": {
+   "model": [
+    "211",
+    2
+   ],
+   "conditioning": [
+    "262",
+    0
+   ]
+  },
+  "class_type": "BasicGuider",
+  "_meta": {
+   "title": "Basic Guider"
+  }
+ },
+ "216": {
+  "inputs": {
+   "noise": [
+    "213",
+    0
+   ],
+   "guider": [
+    "215",
+    0
+   ],
+   "sampler": [
+    "214",
+    0
+   ],
+   "sigmas": [
+    "212",
+    0
+   ],
+   "latent_image": [
+    "211",
+    0
+   ]
+  },
+  "class_type": "SamplerCustomAdvanced",
+  "_meta": {
+   "title": "Face 1: re-draw"
+  }
+ },
+ "217": {
+  "inputs": {
+   "samples": [
+    "216",
+    0
+   ],
+   "vae": [
+    "119",
+    0
+   ]
+  },
+  "class_type": "VAEDecode",
+  "_meta": {
+   "title": "Face 1: decode"
+  }
+ },
+ "218": {
+  "inputs": {
+   "paste_region": "face_only",
+   "mask_dilation": 24,
+   "feather": 24,
+   "colour_match": 1.0,
+   "blend": 1.0,
+   "undetected_frames": "fade_out",
+   "feather_scales_with_crop": false,
+   "base_images": [
+    "122",
+    0
+   ],
+   "refined_crops": [
+    "217",
+    0
+   ],
+   "transform": [
+    "259",
+    0
+   ]
+  },
+  "class_type": "H3FaceStitch",
+  "_meta": {
+   "title": "Face 1: paste back"
+  }
+ },
+ "219": {
+  "inputs": {
+   "switch": [
+    "206",
+    0
+   ],
+   "on_false": [
+    "122",
+    0
+   ],
+   "on_true": [
+    "274",
+    0
+   ]
+  },
+  "class_type": "ComfySwitchNode",
+  "_meta": {
+   "title": "Frames: as made / fixed faces"
+  }
+ },
+ "220": {
+  "inputs": {
+   "av_latent": [
+    "125",
+    0
+   ],
+   "images": [
+    "274",
+    0
+   ],
+   "vae": [
+    "119",
+    0
+   ]
+  },
+  "class_type": "H3InjectVideoLatent",
+  "_meta": {
+   "title": "Fixed faces -> saved take"
+  }
+ },
+ "221": {
+  "inputs": {
+   "switch": [
+    "206",
+    0
+   ],
+   "on_false": [
+    "125",
+    0
+   ],
+   "on_true": [
+    "220",
+    0
+   ]
+  },
+  "class_type": "ComfySwitchNode",
+  "_meta": {
+   "title": "Take: as made / fixed faces"
+  }
+ },
+ "222": {
+  "inputs": {
+   "latent": [
+    "185",
+    0
+   ]
+  },
+  "class_type": "H3FreeMemory",
+  "_meta": {
+   "title": "Free memory first"
+  }
+ },
+ "239": {
+  "inputs": {
+   "video": [
+    "187",
+    0
+   ]
+  },
+  "class_type": "H3FreeAfterRun",
+  "_meta": {
+   "title": "Free RAM when this run ends"
+  }
+ },
+ "240": {
+  "inputs": {
+   "switch": [
+    "183",
+    0
+   ],
+   "on_false": [
+    "115",
+    0
+   ],
+   "on_true": [
+    "185",
+    2
+   ]
+  },
+  "class_type": "ComfySwitchNode",
+  "_meta": {
+   "title": "step switch - width (pass 1 / take)"
+  }
+ },
+ "241": {
+  "inputs": {
+   "switch": [
+    "183",
+    0
+   ],
+   "on_false": [
+    "115",
+    1
+   ],
+   "on_true": [
+    "185",
+    3
+   ]
+  },
+  "class_type": "ComfySwitchNode",
+  "_meta": {
+   "title": "step switch - height (pass 1 / take)"
+  }
+ },
+ "242": {
+  "inputs": {
+   "width": [
+    "293",
+    1
+   ],
+   "height": [
+    "294",
+    1
+   ],
+   "mode": "multiple",
+   "megapixels": 2.0,
+   "multiple": 1.0,
+   "long_edge": 2560,
+   "align": 32
+  },
+  "class_type": "H3UpscaleSizeLD",
+  "_meta": {
+   "title": "FINAL SIZE - mode multiple: 1 = 1440p (2560x1440), 0.75 = 1080p"
+  }
+ },
+ "243": {
+  "inputs": {
+   "source": [
+    "242",
+    3
+   ]
+  },
+  "class_type": "PreviewAny",
+  "_meta": {
+   "title": "upscale size report"
+  }
+ },
+ "244": {
+  "inputs": {
+   "value": true
+  },
+  "class_type": "PrimitiveBoolean",
+  "_meta": {
+   "title": "UPSCALER?  false = interpolation (no model)   true = H3 3D model"
+  }
+ },
+ "245": {
+  "inputs": {
+   "sigmas": "0.6, 0.4, 0.2, 0.0"
+  },
+  "class_type": "ManualSigmas",
+  "_meta": {
+   "title": "UPSCALE SIGMAS - 2 steps from 0.55 (author default. Never 1.0)"
+  }
+ },
+ "246": {
+  "inputs": {
+   "noise_seed": 723841905512348
+  },
+  "class_type": "RandomNoise",
+  "_meta": {
+   "title": "pass 2 seed"
+  }
+ },
+ "247": {
+  "inputs": {
+   "sampler_name": "euler"
+  },
+  "class_type": "KSamplerSelect",
+  "_meta": {
+   "title": "UPSCALE SAMPLER - Euler"
+  }
+ },
+ "248": {
+  "inputs": {
+   "value": true
+  },
+  "class_type": "PrimitiveBoolean",
+  "_meta": {
+   "title": "TILE THE UPSCALE?  keep TRUE (his 2x2 tiles, this is what fits 1440p in 16 GB)"
+  }
+ },
+ "249": {
+  "inputs": {
+   "model_name": "minimax_h3_latent_upscaler_3d_fp16.safetensors",
+   "width": [
+    "242",
+    0
+   ],
+   "height": [
+    "242",
+    1
+   ],
+   "device": "cuda",
+   "precision": "fp16"
+  },
+  "class_type": "MMH3LatentUpscaleWithModelParams",
+  "_meta": {
+   "title": "H3 3D latent upscaler (his fp16 model)"
+  }
+ },
+ "250": {
+  "inputs": {
+   "method": "bilinear",
+   "width": [
+    "242",
+    0
+   ],
+   "height": [
+    "242",
+    1
+   ]
+  },
+  "class_type": "MMH3LatentUpscaleParams",
+  "_meta": {
+   "title": "interpolation upscaler (no model)"
+  }
+ },
+ "251": {
+  "inputs": {
+   "switch": [
+    "244",
+    0
+   ],
+   "on_false": [
+    "250",
+    0
+   ],
+   "on_true": [
+    "249",
+    0
+   ]
+  },
+  "class_type": "ComfySwitchNode",
+  "_meta": {
+   "title": "upscaler switch"
+  }
+ },
+ "252": {
+  "inputs": {
+   "chunk_length": [
+    "314",
+    1
+   ],
+   "temporal_overlap": 17,
+   "anchor_strength": 0.999
+  },
+  "class_type": "MMH3TemporalSplitParams",
+  "_meta": {
+   "title": "TIME CHUNKS - 119 frames, overlap 17 (keep 17, 0 stops with an error)"
+  }
+ },
+ "253": {
+  "inputs": {
+   "upscale_width": 2560,
+   "upscale_height": 1440,
+   "tile_size_mode": "rows_cols",
+   "tile_width": 512,
+   "tile_height": 512,
+   "grid_rows": 2,
+   "grid_cols": 2,
+   "spatial_w_overlap": 128,
+   "spatial_h_overlap": 128,
+   "fade_width": 64,
+   "fade_height": 64,
+   "min_tile_size": 256,
+   "overlap_mode": "earlier",
+   "overlap_blend": "smoothstep",
+   "joint_steps": true,
+   "token_budget": 70000
+  },
+  "class_type": "MMH3SpatialSplitParams",
+  "_meta": {
+   "title": "SPATIAL TILES - 2 rows x 2 columns, stepped together"
+  }
+ },
+ "254": {
+  "inputs": {
+   "switch": [
+    "248",
+    0
+   ],
+   "on_true": [
+    "253",
+    0
+   ]
+  },
+  "class_type": "ComfySwitchNode",
+  "_meta": {
+   "title": "tiling switch"
+  }
+ },
+ "255": {
+  "inputs": {
+   "cfg": 1.0,
+   "structure_lock": 1.0,
+   "lock_radius": 1.0,
+   "model": [
+    "285",
+    0
+   ],
+   "conditioning": [
+    "296",
+    0
+   ],
+   "latent": [
+    "222",
+    0
+   ],
+   "noise": [
+    "246",
+    0
+   ],
+   "sampler": [
+    "247",
+    0
+   ],
+   "sigmas": [
+    "245",
+    0
+   ],
+   "latent_upscale_param": [
+    "251",
+    0
+   ],
+   "temporal_split_param": [
+    "252",
+    0
+   ],
+   "spatial_split_param": [
+    "254",
+    0
+   ]
+  },
+  "class_type": "MMH3UltimateUpscale",
+  "_meta": {
+   "title": "1440P UPSCALE + REDRAW (TaoMate LoRA, 2 steps from 0.55, 2x2 tiles)"
+  }
+ },
+ "256": {
+  "inputs": {
+   "samples": [
+    "255",
+    0
+   ],
+   "vae": [
+    "160",
+    0
+   ]
+  },
+  "class_type": "H3LowRamVAEDecode",
+  "_meta": {
+   "title": "Decode upscaled video (low RAM)"
+  }
+ },
+ "258": {
+  "inputs": {
+   "strength": 0.28,
+   "output_scale": 1.0,
+   "frames_at_once": 8,
+   "color_strength": 1.0,
+   "contrast_match": 1.0,
+   "images": [
+    "256",
+    0
+   ],
+   "color_from": [
+    "286",
+    0
+   ]
+  },
+  "class_type": "H3DetailSharpen",
+  "_meta": {
+   "title": "FINISH - detail sharpen 0.28 (above 0.35 = halos), colour/contrast matched, output scale 1"
+  }
+ },
+ "259": {
+  "inputs": {
+   "max_face_px": 180.0,
+   "min_face_px": 40.0,
+   "transform": [
+    "208",
+    1
+   ]
+  },
+  "class_type": "H3FaceShotFilter",
+  "_meta": {
+   "title": "Face 1: skip close-ups (over 180 px) and background faces (under 40 px)"
+  }
+ },
+ "260": {
+  "inputs": {
+   "width": [
+    "208",
+    4
+   ],
+   "height": [
+    "208",
+    5
+   ],
+   "length": [
+    "208",
+    6
+   ]
+  },
+  "class_type": "EmptyMiniMaxH3LatentAV",
+  "_meta": {
+   "title": "Face pass: empty latent (crop size)"
+  }
+ },
+ "261": {
+  "inputs": {
+   "face_latent": [
+    "260",
+    0
+   ],
+   "video_latent": [
+    "125",
+    0
+   ]
+  },
+  "class_type": "H3FaceKeepAudio",
+  "_meta": {
+   "title": "Keep the video's audio (mouths follow the speech)"
+  }
+ },
+ "262": {
+  "inputs": {
+   "index": [
+    "196",
+    1
+   ],
+   "value0": [
+    "204",
+    0
+   ],
+   "value1": [
+    "204",
+    0
+   ],
+   "value2": [
+    "209",
+    0
+   ]
+  },
+  "class_type": "easy anythingIndexSwitch",
+  "_meta": {
+   "title": "Face pass: same conditioning as the video (references + prompt)"
+  }
+ },
+ "263": {
+  "inputs": {
+   "switch": [
+    "259",
+    1
+   ],
+   "on_false": [
+    "122",
+    0
+   ],
+   "on_true": [
+    "218",
+    0
+   ]
+  },
+  "class_type": "ComfySwitchNode",
+  "_meta": {
+   "title": "Face 1: nothing to fix? use the frames as made"
+  }
+ },
+ "264": {
+  "inputs": {
+   "detector": "face_yolov8m.pt",
+   "confidence": 0.35,
+   "crop_factor": 3.0,
+   "canvas_width": [
+    "275",
+    0
+   ],
+   "canvas_height": [
+    "275",
+    0
+   ],
+   "canvas_mode": "manual",
+   "smooth_window": 21,
+   "size_smooth_window": 51,
+   "smooth_method": "gaussian",
+   "size_mode": "per_frame",
+   "identity_track": false,
+   "identity_threshold": 0.28,
+   "select": "largest_face",
+   "fallback_detector": "none",
+   "fallback_head_frac": 0.5,
+   "select_index": 1,
+   "identity_model": "insightface",
+   "cut_detection": "auto (pyscenedetect)",
+   "cut_threshold": 3.0,
+   "absent_shots": "off",
+   "X": 0,
+   "Y": 0,
+   "frame_index": 0,
+   "images": [
+    "122",
+    0
+   ]
+  },
+  "class_type": "H3FaceTrackCrop",
+  "_meta": {
+   "title": "Face 2: find + crop the second largest face in each shot"
+  }
+ },
+ "265": {
+  "inputs": {
+   "max_face_px": 180.0,
+   "min_face_px": 40.0,
+   "transform": [
+    "264",
+    1
+   ],
+   "done_transform": [
+    "208",
+    1
+   ]
+  },
+  "class_type": "H3FaceShotFilter",
+  "_meta": {
+   "title": "Face 2: skip close-ups, background faces and faces already done"
+  }
+ },
+ "266": {
+  "inputs": {
+   "width": [
+    "264",
+    4
+   ],
+   "height": [
+    "264",
+    5
+   ],
+   "length": [
+    "264",
+    6
+   ]
+  },
+  "class_type": "EmptyMiniMaxH3LatentAV",
+  "_meta": {
+   "title": "Face pass: empty latent (crop size)"
+  }
+ },
+ "267": {
+  "inputs": {
+   "face_latent": [
+    "266",
+    0
+   ],
+   "video_latent": [
+    "125",
+    0
+   ]
+  },
+  "class_type": "H3FaceKeepAudio",
+  "_meta": {
+   "title": "Keep the video's audio (mouths follow the speech)"
+  }
+ },
+ "268": {
+  "inputs": {
+   "av_latent": [
+    "267",
+    0
+   ],
+   "images": [
+    "264",
+    0
+   ],
+   "vae": [
+    "119",
+    0
+   ]
+  },
+  "class_type": "H3InjectVideoLatent",
+  "_meta": {
+   "title": "Face 2: crops -> latent"
+  }
+ },
+ "269": {
+  "inputs": {
+   "denoise_multiplier_small_face": 1.0,
+   "denoise_multiplier_large_face": 0.5,
+   "scale_mode": "absolute_px",
+   "face_px_small": 90.0,
+   "face_px_large": 180.0,
+   "gamma": 1.0,
+   "smooth_frames": 9,
+   "model": [
+    "152",
+    0
+   ],
+   "av_latent": [
+    "268",
+    0
+   ],
+   "transform": [
+    "265",
+    0
+   ]
+  },
+  "class_type": "H3PerFrameDenoise",
+  "_meta": {
+   "title": "Face 2: faces up to 90 px get the full re-draw"
+  }
+ },
+ "270": {
+  "inputs": {
+   "model": [
+    "269",
+    2
+   ],
+   "conditioning": [
+    "262",
+    0
+   ]
+  },
+  "class_type": "BasicGuider",
+  "_meta": {
+   "title": "Basic Guider"
+  }
+ },
+ "271": {
+  "inputs": {
+   "noise": [
+    "213",
+    0
+   ],
+   "guider": [
+    "270",
+    0
+   ],
+   "sampler": [
+    "214",
+    0
+   ],
+   "sigmas": [
+    "212",
+    0
+   ],
+   "latent_image": [
+    "269",
+    0
+   ]
+  },
+  "class_type": "SamplerCustomAdvanced",
+  "_meta": {
+   "title": "Face 2: re-draw"
+  }
+ },
+ "272": {
+  "inputs": {
+   "samples": [
+    "271",
+    0
+   ],
+   "vae": [
+    "119",
+    0
+   ]
+  },
+  "class_type": "VAEDecode",
+  "_meta": {
+   "title": "Face 2: decode"
+  }
+ },
+ "273": {
+  "inputs": {
+   "paste_region": "face_only",
+   "mask_dilation": 24,
+   "feather": 24,
+   "colour_match": 1.0,
+   "blend": 1.0,
+   "undetected_frames": "fade_out",
+   "feather_scales_with_crop": false,
+   "base_images": [
+    "263",
+    0
+   ],
+   "refined_crops": [
+    "272",
+    0
+   ],
+   "transform": [
+    "265",
+    0
+   ]
+  },
+  "class_type": "H3FaceStitch",
+  "_meta": {
+   "title": "Face 2: paste back"
+  }
+ },
+ "274": {
+  "inputs": {
+   "switch": [
+    "265",
+    1
+   ],
+   "on_false": [
+    "263",
+    0
+   ],
+   "on_true": [
+    "273",
+    0
+   ]
+  },
+  "class_type": "ComfySwitchNode",
+  "_meta": {
+   "title": "Face 2: nobody else? use Face 1 result"
+  }
+ },
+ "275": {
+  "inputs": {
+   "value": 640
+  },
+  "class_type": "PrimitiveInt",
+  "_meta": {
+   "title": "Face canvas 640 (locks both face crops, leave alone)"
+  }
+ },
+ "278": {
+  "inputs": {
+   "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  },
+  "class_type": "UNETLoader",
+  "_meta": {
+   "title": "Pass 2 model -",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.1"
+  }
+ },
+ "279": {
+  "inputs": {
+   "model": [
+    "278",
+    0
+   ]
+  },
+  "class_type": "MiniMaxH3MemoryEfficientSageAttentionPatch",
+  "_meta": {
+   "title": "Sage attention (saves VRAM)"
+  }
+ },
+ "280": {
+  "inputs": {
+   "attention": "pytorch attention",
+   "model": [
+    "279",
+    0
+   ]
+  },
+  "class_type": "ModelAttentionBackend",
+  "_meta": {
+   "title": "Attention backend"
+  }
+ },
+ "281": {
+  "inputs": {
+   "tau": 1.3,
+   "start_percent": 0.2,
+   "end_percent": 0.85,
+   "min_tokens": 12288,
+   "sink_conditioning": "exact_kv_and_rows",
+   "morton": false,
+   "morton_curve": "2d_frame",
+   "centroid_tail": true,
+   "routed_cap_percent": 30,
+   "reuse_qkv_memory": true,
+   "verbose": false,
+   "dense_blocks": "",
+   "model": [
+    "280",
+    0
+   ]
+  },
+  "class_type": "SolAttnMiniMax",
+  "_meta": {
+   "title": "Sparse attention - end_percent 0.85 = full attention on both steps, as his"
+  }
+ },
+ "282": {
+  "inputs": {
+   "lora_name": "minimax_h3_taomate_3step_lora_avg_rank_19_bf16.safetensors",
+   "strength_model": 1.0,
+   "model": [
+    "281",
+    0
+   ]
+  },
+  "class_type": "LoraLoaderModelOnly",
+  "_meta": {
+   "title": "TaoMate 3-step LoRA for upscale refine (strength 1.0)",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "283": {
+  "inputs": {
+   "lora_name": "h3-realism-people-t2v-i2v-r2v.safetensors",
+   "strength_model": [
+    "291",
+    0
+   ],
+   "model": [
+    "282",
+    0
+   ]
+  },
+  "class_type": "LoraLoaderModelOnly",
+  "_meta": {
+   "title": "Realism LoRA - strength comes from 11. REALISM IN UPSCALE",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "284": {
+  "inputs": {
+   "chunks": 16,
+   "seq_threshold": 4096,
+   "model": [
+    "283",
+    0
+   ]
+  },
+  "class_type": "MiniMaxChunkFeedForward",
+  "_meta": {
+   "title": "Chunk FeedForward (saves VRAM)",
+   "aux_id": "kijai/ComfyUI-KJNodes"
+  }
+ },
+ "285": {
+  "inputs": {
+   "head_chunks": 8,
+   "model": [
+    "284",
+    0
+   ]
+  },
+  "class_type": "MiniMaxLowVRAMAttention",
+  "_meta": {
+   "title": "Low VRAM attention (saves VRAM)",
+   "aux_id": "kijai/ComfyUI-KJNodes"
+  }
+ },
+ "286": {
+  "inputs": {
+   "samples": [
+    "222",
+    0
+   ],
+   "vae": [
+    "160",
+    0
+   ]
+  },
+  "class_type": "H3LowRamVAEDecode",
+  "_meta": {
+   "title": "Decode the take (colour reference)"
+  }
+ },
+ "291": {
+  "inputs": {
+   "value": 0.0
+  },
+  "class_type": "PrimitiveFloat",
+  "_meta": {
+   "title": "11. REALISM IN UPSCALE - 0 = anime / cartoon, 0.5 = real people"
+  }
+ },
+ "292": {
+  "inputs": {},
+  "class_type": "PixaromaMonitor",
+  "_meta": {
+   "title": "Monitor Pixaroma",
+   "aux_id": "pixaroma/ComfyUI-Pixaroma",
+   "ver": "dd3cddaa1ba8b7c8e8ac482540b55f25edcbb750"
+  }
+ },
+ "293": {
+  "inputs": {
+   "expression": "2560 if a / b > 1.6 else (1440 if a / b < 0.62 else round(sqrt(3686400 * a / b) / 32) * 32)",
+   "values.a": [
+    "240",
+    0
+   ],
+   "values.b": [
+    "241",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "1440p width from the draft shape",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "294": {
+  "inputs": {
+   "expression": "1440 if a / b > 1.6 else (2560 if a / b < 0.62 else round(sqrt(3686400 * b / a) / 32) * 32)",
+   "values.a": [
+    "240",
+    0
+   ],
+   "values.b": [
+    "241",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "1440p height from the draft shape",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "295": {
+  "inputs": {
+   "prompt": [
+    "138",
+    0
+   ],
+   "width": [
+    "242",
+    0
+   ],
+   "height": [
+    "242",
+    1
+   ],
+   "length": [
+    "131",
+    1
+   ],
+   "ref_image_size": "match",
+   "clip": [
+    "128",
+    0
+   ],
+   "vae": [
+    "160",
+    0
+   ],
+   "audio_vae": [
+    "120",
+    0
+   ],
+   "ref_images.ref_image_0": [
+    "149",
+    0
+   ],
+   "ref_images.ref_image_1": [
+    "150",
+    0
+   ],
+   "ref_images.ref_image_2": [
+    "154",
+    0
+   ],
+   "ref_images.ref_image_3": [
+    "155",
+    0
+   ],
+   "ref_images.ref_image_4": [
+    "300",
+    0
+   ]
+  },
+  "class_type": "MiniMaxH3ReferenceToVideo",
+  "_meta": {
+   "title": "UPSCALE: pictures + prompt encoded at 1440p (his second reference node)",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "296": {
+  "inputs": {
+   "index": [
+    "196",
+    1
+   ],
+   "value0": [
+    "295",
+    0
+   ],
+   "value1": [
+    "185",
+    1
+   ],
+   "value2": [
+    "185",
+    1
+   ]
+  },
+  "class_type": "easy anythingIndexSwitch",
+  "_meta": {
+   "title": "Upscale conditioning: Reference = 1440p pictures, Text / Frame = saved with the take"
+  }
+ },
+ "300": {
+  "inputs": {
+   "image": "L09_Hospital_Suite.png"
+  },
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "1. Picture 5 (bypassed - upload then right-click > un-bypass)"
+  }
+ },
+ "314": {
+  "inputs": {
+   "expression": "136 if a <= 136 else 119",
+   "values.a": [
+    "131",
+    1
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "AUTO TIME CHUNK - up to 5 s: one piece (136). Longer: 119-frame chunks"
+  }
+ }
+}

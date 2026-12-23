@@ -1,0 +1,33 @@
+{
+ "title": "__TITLE__",
+ "code": "__CODE__",
+ "style": "__STYLE__",
+ "api": "workflow_v3pika6_api.json",
+ "title_top": true,
+ "title_end": 3.0,
+ "subtitles": true,
+ "episodes": {
+  "1": "<episode 1 name>",
+  "2": "<episode 2 name>",
+  "3": "<episode 3 name>",
+  "4": "<episode 4 name>",
+  "5": "<episode 5 name>",
+  "6": "<episode 6 name>"
+ },
+ "time_captions": {},
+ "end_hold": 2.0,
+ "finale_hold": 4.0,
+ "thumbnails": {
+  "1": ["E01_C01", 1.5, "HOOK\\NTWO LINES..."],
+  "2": ["E02_C01", 3.0, "HOOK\\NTWO LINES..."],
+  "3": ["E03_C01", 3.0, "HOOK\\NTWO LINES..."],
+  "4": ["E04_C01", 3.0, "HOOK\\NTWO LINES..."],
+  "5": ["E05_C01", 3.0, "HOOK\\NTWO LINES..."],
+  "6": ["E06_C01", 3.0, "HOOK\\NTWO LINES..."]
+ },
+ "upscale_multiple": 0.75,
+ "upscale_tiles": false,
+ "megapixels": 1.0,
+ "mp_by_refs": true,
+ "upscaler": "recavsr"
+}

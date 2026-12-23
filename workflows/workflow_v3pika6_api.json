@@ -1,0 +1,1706 @@
+{
+ "24": {
+  "class_type": "ComfyMathExpression",
+  "inputs": {
+   "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+   "values.a": [
+    "23",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "seconds -> frames @24fps (snaps)"
+  }
+ },
+ "41": {
+  "class_type": "VAEDecodeAudio",
+  "inputs": {
+   "samples": [
+    "125",
+    0
+   ],
+   "vae": [
+    "4",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "VAEDecodeAudio"
+  }
+ },
+ "40": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "106",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "VAEDecode"
+  }
+ },
+ "33": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "12",
+    0
+   ],
+   "conditioning": [
+    "60",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "BasicGuider"
+  }
+ },
+ "31": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "lcm"
+  },
+  "_meta": {
+   "title": "Sampler - lcm (Pika setting, keep)"
+  }
+ },
+ "60": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "62",
+    0
+   ],
+   "on_false": [
+    "20",
+    0
+   ],
+   "on_true": [
+    "26",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "path switch - conditioning"
+  }
+ },
+ "95": {
+  "class_type": "PixaromaRunTimer",
+  "inputs": {},
+  "_meta": {
+   "title": "PixaromaRunTimer"
+  }
+ },
+ "62": {
+  "class_type": "PrimitiveBoolean",
+  "inputs": {
+   "value": true
+  },
+  "_meta": {
+   "title": "USE REFERENCE IMAGES?  false=A  true=B"
+  }
+ },
+ "110": {
+  "class_type": "MMH3LatentUpscaleWithModelParams",
+  "inputs": {
+   "model_name": "minimax_h3_latent_upscaler_3d_fp16.safetensors",
+   "width": [
+    "107",
+    0
+   ],
+   "height": [
+    "107",
+    1
+   ],
+   "device": "cuda",
+   "precision": "fp16",
+   "sharpness": 1
+  },
+  "_meta": {
+   "title": "H3 3D latent upscaler (model)"
+  }
+ },
+ "26": {
+  "class_type": "MiniMaxH3ReferenceToVideo",
+  "inputs": {
+   "prompt": [
+    "70",
+    0
+   ],
+   "width": [
+    "25",
+    0
+   ],
+   "height": [
+    "25",
+    1
+   ],
+   "length": [
+    "24",
+    1
+   ],
+   "ref_image_size": "match",
+   "clip": [
+    "2",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ],
+   "audio_vae": [
+    "4",
+    0
+   ],
+   "ref_images.ref_image_0": [
+    "27",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "PATH B - reference to video"
+  }
+ },
+ "120": {
+  "class_type": "MMH3UltimateUpscale",
+  "inputs": {
+   "cfg": 1,
+   "structure_lock": 0,
+   "lock_radius": 1,
+   "model": [
+    "12",
+    0
+   ],
+   "conditioning": [
+    "124",
+    1
+   ],
+   "latent": [
+    "124",
+    0
+   ],
+   "noise": [
+    "117",
+    0
+   ],
+   "sampler": [
+    "118",
+    0
+   ],
+   "sigmas": [
+    "119",
+    0
+   ],
+   "latent_upscale_param": [
+    "112",
+    0
+   ],
+   "temporal_split_param": [
+    "113",
+    0
+   ],
+   "spatial_split_param": [
+    "116",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "LATENT UPSCALE + REFINE (pass 2)"
+  }
+ },
+ "125": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "105",
+    0
+   ],
+   "on_false": [
+    "123",
+    0
+   ],
+   "on_true": [
+    "124",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "step switch - audio (pass 1 / take)"
+  }
+ },
+ "126": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "105",
+    0
+   ],
+   "on_false": [
+    "123",
+    2
+   ],
+   "on_true": [
+    "124",
+    5
+   ]
+  },
+  "_meta": {
+   "title": "step switch - file name"
+  }
+ },
+ "127": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "105",
+    0
+   ],
+   "on_false": [
+    "25",
+    0
+   ],
+   "on_true": [
+    "124",
+    2
+   ]
+  },
+  "_meta": {
+   "title": "step switch - width (pass 1 / take)"
+  }
+ },
+ "128": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "105",
+    0
+   ],
+   "on_false": [
+    "25",
+    1
+   ],
+   "on_true": [
+    "124",
+    3
+   ]
+  },
+  "_meta": {
+   "title": "step switch - height (pass 1 / take)"
+  }
+ },
+ "123": {
+  "class_type": "H3TakeSave",
+  "inputs": {
+   "take_prefix": "MiniMaxH3_take",
+   "latent": [
+    "158",
+    0
+   ],
+   "conditioning": [
+    "60",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "SAVE TAKE - step 1 saves every video here (automatic)"
+  }
+ },
+ "111": {
+  "class_type": "MMH3LatentUpscaleParams",
+  "inputs": {
+   "method": "bilinear",
+   "width": [
+    "107",
+    0
+   ],
+   "height": [
+    "107",
+    1
+   ]
+  },
+  "_meta": {
+   "title": "interpolation upscaler (no model)"
+  }
+ },
+ "115": {
+  "class_type": "MMH3SpatialSplitParams",
+  "inputs": {
+   "upscale_width": 1920,
+   "upscale_height": 1088,
+   "tile_size_mode": "auto",
+   "tile_width": 512,
+   "tile_height": 512,
+   "grid_rows": 2,
+   "grid_cols": 2,
+   "spatial_w_overlap": 128,
+   "spatial_h_overlap": 128,
+   "fade_width": 32,
+   "fade_height": 32,
+   "min_tile_size": 256,
+   "overlap_mode": "earlier",
+   "overlap_blend": "linear",
+   "joint_steps": true,
+   "token_budget": 70000
+  },
+  "_meta": {
+   "title": "SPATIAL TILES - used only when TILE PASS 2? = true"
+  }
+ },
+ "112": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "109",
+    0
+   ],
+   "on_false": [
+    "111",
+    0
+   ],
+   "on_true": [
+    "110",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "upscaler switch"
+  }
+ },
+ "113": {
+  "class_type": "MMH3TemporalSplitParams",
+  "inputs": {
+   "chunk_length": 136,
+   "temporal_overlap": 17,
+   "anchor_strength": 0.999
+  },
+  "_meta": {
+   "title": "TIME CHUNKS - fits long clips in 16 GB"
+  }
+ },
+ "114": {
+  "class_type": "PrimitiveBoolean",
+  "inputs": {
+   "value": false
+  },
+  "_meta": {
+   "title": "TILE PASS 2?  only if pass 2 runs out of VRAM"
+  }
+ },
+ "117": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 723841905512348
+  },
+  "_meta": {
+   "title": "pass 2 seed"
+  }
+ },
+ "108": {
+  "class_type": "PreviewAny",
+  "inputs": {
+   "source": [
+    "107",
+    3
+   ]
+  },
+  "_meta": {
+   "title": "upscale size report"
+  }
+ },
+ "116": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "114",
+    0
+   ],
+   "on_true": [
+    "115",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "tiling switch"
+  }
+ },
+ "106": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "105",
+    0
+   ],
+   "on_false": [
+    "123",
+    0
+   ],
+   "on_true": [
+    "120",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "upscale switch - latent"
+  }
+ },
+ "118": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  },
+  "_meta": {
+   "title": "pass 2 sampler"
+  }
+ },
+ "109": {
+  "class_type": "PrimitiveBoolean",
+  "inputs": {
+   "value": true
+  },
+  "_meta": {
+   "title": "UPSCALER?  false = interpolation (no model)   true = H3 3D model"
+  }
+ },
+ "42": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "fps": 24,
+   "bit_depth": "auto",
+   "color_space": "sRGB",
+   "chroma_subsampling": "auto",
+   "codec": "none",
+   "images": [
+    "143",
+    0
+   ],
+   "audio": [
+    "212",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "24 fps + native audio"
+  }
+ },
+ "23": {
+  "class_type": "PrimitiveFloat",
+  "inputs": {
+   "value": 15
+  },
+  "_meta": {
+   "title": "duration (seconds)"
+  }
+ },
+ "12": {
+  "class_type": "BlockSparseAttention",
+  "inputs": {
+   "selection": "sol-attn",
+   "selection.tau": 1.3,
+   "start_percent": 0.2,
+   "end_percent": 1,
+   "dense_blocks": "",
+   "min_tokens": 167936,
+   "extra_tokens": 256,
+   "sink_conditioning": "exact_kv_and_rows",
+   "verbose": false,
+   "model": [
+    "11",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "LEVER 2 - Sparse attention (sol-attn) - min_tokens 8192 FIXED"
+  }
+ },
+ "4": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+  },
+  "_meta": {
+   "title": "Audio VAE"
+  }
+ },
+ "107": {
+  "class_type": "H3UpscaleSizeLD",
+  "inputs": {
+   "width": [
+    "127",
+    0
+   ],
+   "height": [
+    "128",
+    0
+   ],
+   "mode": "megapixels",
+   "megapixels": 2.4999999999999982,
+   "multiple": 1.5,
+   "long_edge": 1920,
+   "align": 32
+  },
+  "_meta": {
+   "title": "UPSCALE TARGET - megapixels (aspect follows pass 1)"
+  }
+ },
+ "30": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 157139932264993
+  },
+  "_meta": {
+   "title": "RandomNoise"
+  }
+ },
+ "11": {
+  "class_type": "ModelAttentionBackend",
+  "inputs": {
+   "attention": "comfy kitchen attention",
+   "model": [
+    "140",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "LEVER 3 - INT8 dense attention"
+  }
+ },
+ "1": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "Minimax-h3_Singularity_ref2va_v3_pruned_int8.safetensors",
+   "weight_dtype": "default"
+  },
+  "_meta": {
+   "title": "MiniMax-H3 Singularity V3 DiT (pruned int8) - ref2va ONLY"
+  }
+ },
+ "119": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "scheduler": "beta",
+   "steps": 3,
+   "denoise": 0.25,
+   "model": [
+    "12",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "PASS 2 - steps + denoise"
+  }
+ },
+ "34": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "30",
+    0
+   ],
+   "guider": [
+    "33",
+    0
+   ],
+   "sampler": [
+    "31",
+    0
+   ],
+   "sigmas": [
+    "32",
+    0
+   ],
+   "latent_image": [
+    "210",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "SamplerCustomAdvanced"
+  }
+ },
+ "124": {
+  "class_type": "H3TakeLoad",
+  "inputs": {
+   "take": "latest"
+  },
+  "_meta": {
+   "title": "STEP 2 - which take to upscale  (latest = the video you just made)"
+  }
+ },
+ "105": {
+  "class_type": "PrimitiveBoolean",
+  "inputs": {
+   "value": false
+  },
+  "_meta": {
+   "title": "STEP   false = 1) MAKE VIDEO + save take     true = 2) UPSCALE a saved take"
+  }
+ },
+ "61": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "62",
+    0
+   ],
+   "on_false": [
+    "20",
+    1
+   ],
+   "on_true": [
+    "26",
+    1
+   ]
+  },
+  "_meta": {
+   "title": "path switch - latent"
+  }
+ },
+ "10": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "lora_name": "pika_h3_flex_ref2va_comfy_bf16.safetensors",
+   "strength_model": 1,
+   "model": [
+    "1",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "LEVER 1 - Pika H3 Flex LoRA (ref2va - Path B)"
+  }
+ },
+ "20": {
+  "class_type": "MiniMaxH3ImageToVideo",
+  "inputs": {
+   "prompt": [
+    "70",
+    0
+   ],
+   "width": [
+    "25",
+    0
+   ],
+   "height": [
+    "25",
+    1
+   ],
+   "length": [
+    "24",
+    1
+   ],
+   "clip": [
+    "2",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "PATH A - text / image / first-last frame"
+  }
+ },
+ "2": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+   "type": "minimax",
+   "device": "default"
+  },
+  "_meta": {
+   "title": "Qwen3-VL-32B text encoder (nvfp4)"
+  }
+ },
+ "3": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+  },
+  "_meta": {
+   "title": "Video VAE"
+  }
+ },
+ "25": {
+  "class_type": "ResolutionSelector",
+  "inputs": {
+   "aspect_ratio": "16:9 (Widescreen)",
+   "megapixels": 1,
+   "multiple": 32
+  },
+  "_meta": {
+   "title": "resolution + aspect ratio"
+  }
+ },
+ "96": {
+  "class_type": "PixaromaMonitor",
+  "inputs": {},
+  "_meta": {
+   "title": "PixaromaMonitor"
+  }
+ },
+ "134": {
+  "class_type": "Power Lora Loader (rgthree)",
+  "inputs": {
+   "lora_1": {
+    "on": true,
+    "lora": "h3-realism-people-t2v-i2v-r2v.safetensors",
+    "strength": 0.75,
+    "strengthTwo": null
+   },
+   "lora_2": {
+    "on": false,
+    "lora": "minimax_h3_singularity_v2_lora_avg_rank_351_bf16.safetensors",
+    "strength": 0.75,
+    "strengthTwo": null
+   },
+   "model": [
+    "139",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "EXTRA LORAS - click \"+ Add Lora\" (Pika LoRA is already on)"
+  }
+ },
+ "27": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "Studio Character Reference Sheet.png"
+  },
+  "_meta": {
+   "title": "reference image 1"
+  }
+ },
+ "70": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": "Create a 15-second, 16:9 widescreen, ultra-photorealistic live-action cinematic lifestyle film featuring the exact same adult woman from the provided character reference image.\n\nThe video follows a simple, authentic moment from her everyday life as she leaves her apartment in the morning, walks through a beautiful modern city, enters a small neighborhood caf\u00e9, orders takeaway food, collects her order, exits the caf\u00e9, and continues walking along a lively city street. r34l1sm\n\nThe entire sequence should feel like a premium international lifestyle commercial combined with the natural emotional cinematography of a modern Korean slice-of-life drama.\n\nMultiple professionally edited cinematic shots, beautiful close-ups, environmental storytelling, realistic human behavior, subtle facial expressions, natural body movement, and seamless visual continuity.\n\nCHARACTER IDENTITY LOCK:\n\nUse the provided character reference sheet as the exclusive identity reference for the main character.\n\nAn adult East Asian woman with the exact same facial structure, natural dark brown eyes, realistic skin texture, softly defined eyebrows, natural lips, subtle facial details, and long black hair tied into a slightly messy low ponytail with loose strands framing her face.\n\nShe wears the exact olive-green ribbed sleeveless cropped tank top, high-waisted light-blue straight-leg denim jeans, black leather lace-up shoes, and thin black cord necklace visible in the reference image.\n\nMaintain her exact original face, natural appearance, hairstyle, wardrobe, skin tone, body proportions, necklace, and footwear throughout every individual shot.\n\nHer personality is calm, independent, relaxed, and naturally charming. She behaves like a real person going about her daily routine, completely unaware of the camera.\n\nNatural blinking, subtle breathing, authentic walking movements, gentle facial micro-expressions, relaxed shoulders, realistic hand gestures, natural hair movement, and occasional soft smiles.\n\nDo not make her pose for the camera. Do not make her look directly into the lens. Capture spontaneous, candid moments from her everyday life.\n\nENVIRONMENT AND ATMOSPHERE:\n\nA beautiful modern metropolitan city inspired by the everyday streets of Seoul. Clean urban sidewalks, contemporary apartment buildings, small independent caf\u00e9s, glass storefronts, convenience stores, trees lining the streets, passing cars, moving buses, pedestrians, bicycles, and distant high-rise buildings.\n\nA peaceful sunny morning around 9:00 AM.\n\nSoft warm sunlight filters between buildings and through green tree leaves, creating moving patterns of light and shadow on the pavement. Gentle morning breeze, subtle atmospheric haze, realistic glass reflections, natural street activity, and beautiful background bokeh.\n\nThe city feels alive, populated, authentic, and naturally busy without distracting from the main character.\n\n15-SECOND CINEMATIC SHOT SEQUENCE:\n\n[00:00 \u2013 00:01.8]\nSHOT 01 \u2014 LEAVING HOME\n\nInterior-to-exterior cinematic establishing shot.\n\nThe young woman opens the glass entrance door of her modern apartment building and steps outside into the beautiful morning sunlight.\n\nThe camera is positioned outside the apartment entrance, slowly moving backward as she walks toward the sidewalk.\n\nShe briefly looks toward the street, naturally adjusts a loose strand of hair near her ear, and begins walking.\n\nThe sunlight softly illuminates her face and creates delicate golden highlights around her black ponytail.\n\nSmooth cinematic dolly-back movement.\n35mm cinema lens.\nNatural morning exposure transition.\nRealistic environmental reflections.\n\n[00:01.8 \u2013 00:03.2]\nSHOT 02 \u2014 WALKING DETAIL CLOSE-UP\n\nCut to a beautiful low-angle close-up tracking shot of her black leather shoes walking naturally across the textured city sidewalk.\n\nThe bottom of her light-blue denim jeans moves realistically with every step.\n\nSoft shadows from nearby trees move across the pavement. Other pedestrians pass naturally in the distant background.\n\nThe camera tracks parallel to her footsteps with gentle handheld cinematic movement.\n\n50mm lens, shallow depth of field, realistic walking rhythm, natural motion blur, detailed pavement textures.\n\n[00:03.2 \u2013 00:05.0]\nSHOT 03 \u2014 CINEMATIC STREET PORTRAIT\n\nCut to a medium close-up side-profile tracking shot as she walks beside modern storefronts.\n\nThe camera smoothly travels alongside her at walking speed.\n\nHer black ponytail gently swings with each step. Several loose strands of hair move across her face in the morning breeze.\n\nShe looks around naturally, notices a small cozy caf\u00e9 ahead, and develops a subtle interested smile.\n\nPassing cars, pedestrians, green trees, and glass reflections create beautiful moving background bokeh.\n\nWarm sunlight intermittently falls across her face as she passes beneath the trees.\n\n85mm cinematic portrait lens.\nDetailed natural skin texture.\nSoft warm highlights.\nBeautiful candid expression.\nRealistic eye movement.\n\n[00:05.0 \u2013 00:06.5]\nSHOT 04 \u2014 ENTERING THE CAF\u00c9\n\nCut to a wide exterior shot of a charming modern neighborhood caf\u00e9 with large glass windows, wooden architectural details, warm interior lighting, and small outdoor plants.\n\nThe woman approaches the entrance, reaches for the door handle, and opens the glass door.\n\nThe camera follows her from a natural three-quarter rear angle as she enters.\n\nA small entrance bell rings gently.\n\nThe exposure transitions smoothly from bright outdoor morning sunlight to the warm and inviting caf\u00e9 interior.\n\n24mm wide-angle cinema lens.\nSmooth forward tracking.\nNatural glass reflections.\nRealistic door interaction.\n\n[00:06.5 \u2013 00:08.5]\nSHOT 05 \u2014 ORDERING FOOD\n\nCut to a cinematic over-the-shoulder shot from behind the caf\u00e9 counter, revealing her face clearly.\n\nShe looks briefly at the food displayed behind the glass counter, then looks toward the cashier.\n\nShe naturally points toward a freshly made sandwich and politely orders a takeaway sandwich and iced coffee.\n\nHer lips move naturally as she quietly says:\n\n\"One sandwich and an iced coffee, please.\"\n\nShe gives the cashier a small friendly smile and a subtle nod.\n\nThe caf\u00e9 contains warm wooden furniture, a professional coffee machine, freshly baked pastries, soft pendant lights, and a few customers sitting in the background.\n\nRealistic social interaction, natural facial expressions, subtle hand movements, authentic eye contact with the cashier.\n\n50mm cinematic lens.\nWarm interior color palette.\nShallow depth of field.\nSoft window lighting illuminating her face.\n\n[00:08.5 \u2013 00:10.0]\nSHOT 06 \u2014 FOOD COLLECTION INSERT SHOT\n\nA clean cinematic match cut implies a short passage of time.\n\nClose-up of the caf\u00e9 employee placing a small brown paper takeaway bag containing her sandwich and a transparent takeaway cup of iced coffee on the wooden counter.\n\nIce cubes move naturally inside the coffee. Tiny condensation droplets are visible on the outside of the cup.\n\nThe woman reaches forward, takes the iced coffee in her right hand, and picks up the brown paper bag with her left hand.\n\nBrief insert close-up of her fingers wrapping naturally around the coffee cup.\n\nThe camera performs a subtle rack focus from the iced coffee to her softly smiling face.\n\n85mm macro-style cinematic lens.\nPremium food commercial photography.\nDetailed paper texture.\nRealistic finger movement.\nBeautiful soft background bokeh.\n\n[00:10.0 \u2013 00:12.0]\nSHOT 07 \u2014 EXITING THE CAF\u00c9\n\nCut to an exterior medium-wide shot filmed from across the caf\u00e9 entrance.\n\nThe woman exits the caf\u00e9 carrying the iced coffee in her right hand and the brown takeaway food bag in her left hand.\n\nAnother customer holds the door open as she walks through. She gives them a small appreciative nod.\n\nThe bright morning sunlight gently illuminates her face as she steps back onto the sidewalk.\n\nA city bus passes in the distant background, and pedestrians continue their everyday activities.\n\nHer ponytail moves naturally in the gentle breeze.\n\nThe camera smoothly pans with her as she turns and continues walking down the street.\n\n35mm anamorphic lens.\nSoft cinematic sunlight.\nRealistic urban movement.\nSubtle lens flare.\nNatural candid behavior.\n\n[00:12.0 \u2013 00:13.5]\nSHOT 08 \u2014 BEAUTIFUL COFFEE CLOSE-UP\n\nCut to a cinematic chest-up frontal tracking shot.\n\nThe camera moves backward smoothly at her walking speed while she continues along the city sidewalk.\n\nShe casually raises the iced coffee and takes a small sip through the straw while walking.\n\nShe lowers the cup slightly and gives a subtle satisfied smile.\n\nHer eyes briefly look toward something interesting across the street.\n\nNatural blinking, gentle breathing, realistic swallowing, relaxed expression, and authentic everyday behavior.\n\nSoft sunlight highlights individual strands of her black hair.\n\nThe background contains beautiful creamy bokeh from passing vehicles, storefronts, trees, and pedestrians.\n\n85mm portrait lens.\nIntimate cinematic framing.\nPhotorealistic facial details.\nNatural skin imperfections.\nSoft morning highlights.\n\n[00:13.5 \u2013 00:15.0]\nSHOT 09 \u2014 CINEMATIC CITY ENDING\n\nCut to a wide cinematic rear three-quarter tracking shot.\n\nThe woman walks away along a beautiful tree-lined city sidewalk, carrying her takeaway sandwich and iced coffee.\n\nHer ponytail sways naturally, her jeans move realistically, and her paper bag swings gently with her walking rhythm.\n\nThe camera gradually slows down while she continues walking forward into the lively city environment.\n\nReveal the beautiful modern skyline, moving traffic, pedestrians crossing the street, green trees, and warm morning sunlight between the buildings.\n\nA peaceful, visually satisfying ending that makes the audience feel like they have witnessed a small authentic moment from her everyday life.\n\nSlow cinematic camera pullback.\n24mm wide-angle lens.\nBeautiful environmental composition.\nWarm atmospheric color grading.\nEnd naturally at exactly 15 seconds.\n\nVISUAL QUALITY AND CINEMATOGRAPHY:\n\nUltra-photorealistic live-action footage.\nReal-world human appearance.\nPremium lifestyle commercial production quality.\nContemporary Korean drama cinematography.\nARRI Alexa 35 cinematic image quality.\nMaster Prime cinema lenses.\nNatural cinematic depth of field.\nBeautiful organic background bokeh.\nRealistic skin texture with visible pores.\nNatural facial imperfections.\nPhysically accurate hair movement.\nRealistic denim and cotton fabric simulation.\nAccurate walking mechanics.\nAuthentic human gestures.\nRealistic pedestrian movements.\nNatural city atmosphere.\nSoft morning sunlight.\nWarm highlights and cool neutral shadows.\nRich but natural colors.\nHigh dynamic range.\nSubtle film grain.\nControlled highlight roll-off.\nNatural cinematic motion blur.\nProfessional color grading.\nSubtle handheld camera imperfections.\nSmooth professional gimbal movements.\nRealistic focus transitions.\nHigh-end commercial cinematography.\n24fps cinematic playback.\n4K visual detail.\n16:9 widescreen composition.\n\nEDITING STYLE:\n\nProfessional cinematic montage editing with nine distinct shots.\n\nEvery cut must advance the everyday story.\n\nUse natural match cuts, motivated camera movements, foreground transitions, action continuity, and subtle sound bridges.\n\nMaintain consistent screen direction, character identity, clothing, environmental lighting, and prop continuity.\n\nDo not morph between scenes. Use clean professional cinematic cuts.\n\nKeep the character moving naturally throughout the sequence. Avoid unnecessary slow motion, excessive camera spinning, dramatic action movements, or artificial posing.\n\nAUDIO DESIGN:\n\nSoft modern acoustic indie background music with gentle piano melodies, light guitar, subtle percussion, and a relaxing morning atmosphere.\n\nRealistic city ambience, distant conversations, passing cars, birds chirping, footsteps on concrete, soft wind, caf\u00e9 entrance bell, coffee machine sounds, subtle caf\u00e9 conversations, paper bag rustling, ice cubes moving inside the coffee cup, and natural breathing.\n\nThe background music remains soft enough to hear the environmental details.\n\nOnly one short natural line of dialogue during the ordering scene.\n\nNo narration.\nNo subtitles.\nNo captions.\nNo visible brand logos.\nNo text overlays.\nNo watermarks.\n\nThe final result should feel like a beautifully photographed moment from a real woman's daily life, captured by a professional Hollywood commercial cinematography team."
+  },
+  "_meta": {
+   "title": "PROMPT  (shared by both paths)"
+  }
+ },
+ "32": {
+  "class_type": "ManualSigmas",
+  "inputs": {
+   "sigmas": "1.0, 0.972973, 0.923077, 0.8, 0.571429, 0.333333, 0.0"
+  },
+  "_meta": {
+   "title": "6 steps (official Pika curve)"
+  }
+ },
+ "43": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "filename_prefix": [
+    "126",
+    0
+   ],
+   "format": "auto",
+   "format.codec": "auto",
+   "video": [
+    "42",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "VIDEO OUT - step 1: preview   step 2: upscaled"
+  }
+ },
+ "138": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "lora_name": "pika_h3_flex_fl2va_comfy_bf16.safetensors",
+   "strength_model": 1,
+   "model": [
+    "1",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Pika fl2va LoRA - DO NOT USE with Singularity V3 (ref2va only)"
+  }
+ },
+ "139": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "62",
+    0
+   ],
+   "on_false": [
+    "138",
+    0
+   ],
+   "on_true": [
+    "10",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "path switch - Pika LoRA"
+  }
+ },
+ "140": {
+  "class_type": "H3AdaLNLoRAFix",
+  "inputs": {
+   "mode": "port",
+   "model": [
+    "134",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "LoRA AdaLN fix (pruned model) - port"
+  }
+ },
+ "142": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "34",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Pass 1 decode (base frames / face refiner)"
+  }
+ },
+ "143": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "105",
+    0
+   ],
+   "on_false": [
+    "156",
+    0
+   ],
+   "on_true": [
+    "40",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "step switch - video frames (pass 1 / upscaled)"
+  }
+ },
+ "144": {
+  "class_type": "PrimitiveBoolean",
+  "inputs": {
+   "value": false
+  },
+  "_meta": {
+   "title": "9. FACE REFINE? true = fix small faces on the new video (then upscale keeps them)"
+  }
+ },
+ "145": {
+  "class_type": "H3FaceTrackCrop",
+  "inputs": {
+   "detector": "face_yolov8m.pt",
+   "confidence": 0.35,
+   "crop_factor": 3,
+   "canvas_width": [
+    "175",
+    0
+   ],
+   "canvas_height": [
+    "175",
+    0
+   ],
+   "canvas_mode": "manual",
+   "smooth_window": 21,
+   "size_smooth_window": 51,
+   "smooth_method": "gaussian",
+   "size_mode": "per_frame",
+   "identity_track": false,
+   "identity_threshold": 0.28,
+   "select": "largest_face",
+   "fallback_detector": "none",
+   "fallback_head_frac": 0.5,
+   "select_index": 0,
+   "identity_model": "insightface",
+   "cut_detection": "auto (pyscenedetect)",
+   "cut_threshold": 3,
+   "absent_shots": "off",
+   "X": 0,
+   "Y": 0,
+   "frame_index": 0,
+   "images": [
+    "142",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Face 1: find + crop the largest face in each shot (crop_factor 3 = face fills 1/3)"
+  }
+ },
+ "146": {
+  "class_type": "MiniMaxH3ImageToVideo",
+  "inputs": {
+   "prompt": [
+    "70",
+    0
+   ],
+   "width": [
+    "145",
+    4
+   ],
+   "height": [
+    "145",
+    5
+   ],
+   "length": [
+    "145",
+    6
+   ],
+   "clip": [
+    "2",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Face pass prompt (Path A only)"
+  }
+ },
+ "147": {
+  "class_type": "H3InjectVideoLatent",
+  "inputs": {
+   "av_latent": [
+    "161",
+    0
+   ],
+   "images": [
+    "145",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Face 1: crops -> latent"
+  }
+ },
+ "148": {
+  "class_type": "H3PerFrameDenoise",
+  "inputs": {
+   "denoise_multiplier_small_face": 1,
+   "denoise_multiplier_large_face": 0.5,
+   "scale_mode": "absolute_px",
+   "face_px_small": 90,
+   "face_px_large": 180,
+   "gamma": 1,
+   "smooth_frames": 9,
+   "model": [
+    "12",
+    0
+   ],
+   "av_latent": [
+    "147",
+    0
+   ],
+   "transform": [
+    "159",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Face 1: faces up to 90 px get the full re-draw"
+  }
+ },
+ "149": {
+  "class_type": "ManualSigmas",
+  "inputs": {
+   "sigmas": "0.571429, 0.333333, 0.196721, 0.0"
+  },
+  "_meta": {
+   "title": "FACE REFINE STRENGTH - sigmas on the Pika curve (see HOW TO USE)"
+  }
+ },
+ "150": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 42
+  },
+  "_meta": {
+   "title": "Face noise (fixed)"
+  }
+ },
+ "151": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "lcm"
+  },
+  "_meta": {
+   "title": "lcm (Pika)"
+  }
+ },
+ "152": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "148",
+    2
+   ],
+   "conditioning": [
+    "162",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "BasicGuider"
+  }
+ },
+ "153": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "150",
+    0
+   ],
+   "guider": [
+    "152",
+    0
+   ],
+   "sampler": [
+    "151",
+    0
+   ],
+   "sigmas": [
+    "149",
+    0
+   ],
+   "latent_image": [
+    "148",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Face 1: re-draw"
+  }
+ },
+ "154": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "153",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Face 1: decode"
+  }
+ },
+ "155": {
+  "class_type": "H3FaceStitch",
+  "inputs": {
+   "paste_region": "face_only",
+   "mask_dilation": 24,
+   "feather": 24,
+   "colour_match": 1,
+   "blend": 1,
+   "undetected_frames": "fade_out",
+   "feather_scales_with_crop": false,
+   "base_images": [
+    "142",
+    0
+   ],
+   "refined_crops": [
+    "154",
+    0
+   ],
+   "transform": [
+    "159",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Face 1: paste back"
+  }
+ },
+ "156": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "144",
+    0
+   ],
+   "on_false": [
+    "142",
+    0
+   ],
+   "on_true": [
+    "174",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Frames: as made / fixed faces"
+  }
+ },
+ "157": {
+  "class_type": "H3InjectVideoLatent",
+  "inputs": {
+   "av_latent": [
+    "34",
+    0
+   ],
+   "images": [
+    "174",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Fixed faces -> saved take"
+  }
+ },
+ "158": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "144",
+    0
+   ],
+   "on_false": [
+    "34",
+    0
+   ],
+   "on_true": [
+    "157",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Take: as made / fixed faces"
+  }
+ },
+ "159": {
+  "class_type": "H3FaceShotFilter",
+  "inputs": {
+   "max_face_px": 180,
+   "min_face_px": 40,
+   "transform": [
+    "145",
+    1
+   ]
+  },
+  "_meta": {
+   "title": "Face 1: skip close-ups (over 180 px) and background faces (under 40 px)"
+  }
+ },
+ "160": {
+  "class_type": "EmptyMiniMaxH3LatentAV",
+  "inputs": {
+   "width": [
+    "145",
+    4
+   ],
+   "height": [
+    "145",
+    5
+   ],
+   "length": [
+    "145",
+    6
+   ]
+  },
+  "_meta": {
+   "title": "Face pass: empty latent (crop size)"
+  }
+ },
+ "161": {
+  "class_type": "H3FaceKeepAudio",
+  "inputs": {
+   "face_latent": [
+    "160",
+    0
+   ],
+   "video_latent": [
+    "34",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Keep the video's audio (mouths follow the speech)"
+  }
+ },
+ "162": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "62",
+    0
+   ],
+   "on_false": [
+    "146",
+    0
+   ],
+   "on_true": [
+    "60",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Face pass: conditioning (Path A=prompt / Path B=refs+prompt)"
+  }
+ },
+ "163": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "159",
+    1
+   ],
+   "on_false": [
+    "142",
+    0
+   ],
+   "on_true": [
+    "155",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Face 1: nothing to fix? use the frames as made"
+  }
+ },
+ "164": {
+  "class_type": "H3FaceTrackCrop",
+  "inputs": {
+   "detector": "face_yolov8m.pt",
+   "confidence": 0.35,
+   "crop_factor": 3,
+   "canvas_width": [
+    "175",
+    0
+   ],
+   "canvas_height": [
+    "175",
+    0
+   ],
+   "canvas_mode": "manual",
+   "smooth_window": 21,
+   "size_smooth_window": 51,
+   "smooth_method": "gaussian",
+   "size_mode": "per_frame",
+   "identity_track": false,
+   "identity_threshold": 0.28,
+   "select": "largest_face",
+   "fallback_detector": "none",
+   "fallback_head_frac": 0.5,
+   "select_index": 1,
+   "identity_model": "insightface",
+   "cut_detection": "auto (pyscenedetect)",
+   "cut_threshold": 3,
+   "absent_shots": "off",
+   "X": 0,
+   "Y": 0,
+   "frame_index": 0,
+   "images": [
+    "142",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Face 2: find + crop the second largest face in each shot"
+  }
+ },
+ "165": {
+  "class_type": "H3FaceShotFilter",
+  "inputs": {
+   "max_face_px": 180,
+   "min_face_px": 40,
+   "transform": [
+    "164",
+    1
+   ],
+   "done_transform": [
+    "145",
+    1
+   ]
+  },
+  "_meta": {
+   "title": "Face 2: skip close-ups, background faces and faces already done"
+  }
+ },
+ "166": {
+  "class_type": "EmptyMiniMaxH3LatentAV",
+  "inputs": {
+   "width": [
+    "164",
+    4
+   ],
+   "height": [
+    "164",
+    5
+   ],
+   "length": [
+    "164",
+    6
+   ]
+  },
+  "_meta": {
+   "title": "Face pass: empty latent (crop size)"
+  }
+ },
+ "167": {
+  "class_type": "H3FaceKeepAudio",
+  "inputs": {
+   "face_latent": [
+    "166",
+    0
+   ],
+   "video_latent": [
+    "34",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Keep the video's audio (mouths follow the speech)"
+  }
+ },
+ "168": {
+  "class_type": "H3InjectVideoLatent",
+  "inputs": {
+   "av_latent": [
+    "167",
+    0
+   ],
+   "images": [
+    "164",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Face 2: crops -> latent"
+  }
+ },
+ "169": {
+  "class_type": "H3PerFrameDenoise",
+  "inputs": {
+   "denoise_multiplier_small_face": 1,
+   "denoise_multiplier_large_face": 0.5,
+   "scale_mode": "absolute_px",
+   "face_px_small": 90,
+   "face_px_large": 180,
+   "gamma": 1,
+   "smooth_frames": 9,
+   "model": [
+    "12",
+    0
+   ],
+   "av_latent": [
+    "168",
+    0
+   ],
+   "transform": [
+    "165",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Face 2: faces up to 90 px get the full re-draw"
+  }
+ },
+ "170": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "169",
+    2
+   ],
+   "conditioning": [
+    "162",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "BasicGuider"
+  }
+ },
+ "171": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "150",
+    0
+   ],
+   "guider": [
+    "170",
+    0
+   ],
+   "sampler": [
+    "151",
+    0
+   ],
+   "sigmas": [
+    "149",
+    0
+   ],
+   "latent_image": [
+    "169",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Face 2: re-draw"
+  }
+ },
+ "172": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "171",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Face 2: decode"
+  }
+ },
+ "173": {
+  "class_type": "H3FaceStitch",
+  "inputs": {
+   "paste_region": "face_only",
+   "mask_dilation": 24,
+   "feather": 24,
+   "colour_match": 1,
+   "blend": 1,
+   "undetected_frames": "fade_out",
+   "feather_scales_with_crop": false,
+   "base_images": [
+    "163",
+    0
+   ],
+   "refined_crops": [
+    "172",
+    0
+   ],
+   "transform": [
+    "165",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Face 2: paste back"
+  }
+ },
+ "174": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "165",
+    1
+   ],
+   "on_false": [
+    "163",
+    0
+   ],
+   "on_true": [
+    "173",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Face 2: nobody else? use Face 1 result"
+  }
+ },
+ "175": {
+  "class_type": "PrimitiveInt",
+  "inputs": {
+   "value": 640
+  },
+  "_meta": {
+   "title": "Face canvas 640 (locks both face crops, leave alone)"
+  }
+ },
+ "203": {
+  "class_type": "Power Puter (rgthree)",
+  "inputs": {
+   "outputs": {
+    "outputs": [
+     "BOOLEAN"
+    ]
+   },
+   "code": "a is not None"
+  },
+  "_meta": {
+   "title": "Auto Detect Audio 1 (active?)"
+  }
+ },
+ "204": {
+  "class_type": "EmptyAudio",
+  "inputs": {
+   "duration": 1,
+   "sample_rate": 32000,
+   "channels": 2
+  },
+  "_meta": {
+   "title": "Silent Fallback (unused unless bypassed)"
+  }
+ },
+ "205": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "203",
+    0
+   ],
+   "on_false": [
+    "204",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "audio encode source switch"
+  }
+ },
+ "207": {
+  "class_type": "SolidMask",
+  "inputs": {
+   "value": 0,
+   "width": 64,
+   "height": 64
+  },
+  "_meta": {
+   "title": "Audio Lock Mask (0.0 = lock)"
+  }
+ },
+ "206": {
+  "class_type": "VAEEncodeAudio",
+  "inputs": {
+   "audio": [
+    "205",
+    0
+   ],
+   "vae": [
+    "4",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Encode Audio 1 -> Latent"
+  }
+ },
+ "208": {
+  "class_type": "SetLatentNoiseMask",
+  "inputs": {
+   "samples": [
+    "206",
+    0
+   ],
+   "mask": [
+    "207",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Lock Audio Latent (mask = 0)"
+  }
+ },
+ "209": {
+  "class_type": "LTXVConcatAVLatent",
+  "inputs": {
+   "video_latent": [
+    "61",
+    0
+   ],
+   "audio_latent": [
+    "208",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Inject Audio 1 into AV Latent"
+  }
+ },
+ "210": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "203",
+    0
+   ],
+   "on_false": [
+    "61",
+    0
+   ],
+   "on_true": [
+    "209",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "auto audio lock - latent"
+  }
+ },
+ "211": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "203",
+    0
+   ],
+   "on_false": [
+    "41",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "step 1 audio switch (auto AI / exact Audio 1)"
+  }
+ },
+ "212": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "105",
+    0
+   ],
+   "on_false": [
+    "211",
+    0
+   ],
+   "on_true": [
+    "41",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "step switch - final audio (step 1 / step 2 take)"
+  }
+ }
+}

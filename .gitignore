@@ -1,0 +1,20 @@
+# Everything at the repo root is local unless listed here: your series folders,
+# config.json, caches and logs stay out of the repo. (Want to publish your own
+# series? Add !/My Series Name/ here.)
+/*
+!/rules/
+!/engine/
+!/workflows/
+!/skill/
+!/docs/
+!/examples/
+!README.md
+!LICENSE
+!.gitignore
+!config.example.json
+!AGENTS.md
+!CLAUDE.md
+
+__pycache__/
+*.pyc
+comfy_headless*.log

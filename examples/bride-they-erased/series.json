@@ -1,0 +1,33 @@
+{
+ "title": "THE BRIDE THEY ERASED",
+ "code": "BTE",
+ "style": "realistic",
+ "api": "workflow_v4_api.json",
+ "title_top": true,
+ "title_end": 3.0,
+ "subtitles": true,
+ "episodes": {
+  "1": "The Stopped Wedding",
+  "2": "The Hidden Page",
+  "3": "The Accusation",
+  "4": "The Handwriting",
+  "5": "The Confession",
+  "6": "The Real Bride"
+ },
+ "time_captions": {},
+ "end_hold": 2.0,
+ "finale_hold": 4.0,
+ "thumbnails": {
+  "1": ["E01_C01", 1.5, "SHE SLAPPED\\NTHE BRIDE..."],
+  "2": ["E02_C01", 3.0, "HIDDEN IN\\NTHE BOUQUET!"],
+  "3": ["E03_C01", 13.5, "ARRESTED AT\\NHER WEDDING!", 300],
+  "4": ["E04_C03", 6.0, "THE HANDWRITING\\NLIES!"],
+  "5": ["E05_C04", 6.0, "HER MOTHER\\NIS ALIVE!"],
+  "6": ["E06_C05", 9.0, "THE REAL\\nHEIR!"]
+ },
+ "upscale_multiple": 0.75,
+ "upscale_tiles": false,
+ "megapixels": 1.0,
+ "mp_by_refs": true,
+ "upscaler": "recavsr"
+}

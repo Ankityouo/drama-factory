@@ -1,0 +1,310 @@
+{
+  "id": "9d3f6a52-1c7e-4b8e-a0f4-6c2d8e1b7a90",
+  "revision": 0,
+  "last_node_id": 6,
+  "last_link_id": 4,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadVideo",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        300,
+        560
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "widgets_values": [
+        "PikaH3_00017_UPSCALED_00001_.mp4",
+        "image"
+      ],
+      "widgets_values_named": {
+        "file": "PikaH3_00017_UPSCALED_00001_.mp4",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 2,
+      "type": "ReCaVSRLoader",
+      "pos": [
+        40,
+        660
+      ],
+      "size": [
+        320,
+        60
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "RECAVSR",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ReCaVSRLoader"
+      },
+      "widgets_values": [
+        "transformer_int8_convrot.safetensors"
+      ],
+      "widgets_values_named": {
+        "transformer": "transformer_int8_convrot.safetensors"
+      }
+    },
+    {
+      "id": 3,
+      "type": "ReCaVSRUpscaleAuto",
+      "pos": [
+        400,
+        60
+      ],
+      "size": [
+        340,
+        290
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "RECAVSR",
+          "link": 2
+        },
+        {
+          "name": "video",
+          "shape": 7,
+          "type": "VIDEO",
+          "link": 1
+        },
+        {
+          "name": "images",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "info",
+          "type": "STRING",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ReCaVSRUpscaleAuto"
+      },
+      "widgets_values": [
+        4,
+        3840,
+        "none",
+        42,
+        "fixed",
+        "fast",
+        "auto",
+        30
+      ],
+      "widgets_values_named": {
+        "max_scale": 4,
+        "max_long_side": 3840,
+        "color_fix": "none",
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "kernels": "fast",
+        "encoder": "auto",
+        "fps": 30
+      },
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 4,
+      "type": "PreviewAny",
+      "pos": [
+        400,
+        400
+      ],
+      "size": [
+        340,
+        130
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Chosen size",
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 5,
+      "type": "SaveVideo",
+      "pos": [
+        790,
+        60
+      ],
+      "size": [
+        520,
+        560
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "recavsr/video",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "recavsr/video",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 6,
+      "type": "MarkdownNote",
+      "pos": [
+        40,
+        770
+      ],
+      "size": [
+        700,
+        300
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Read me",
+      "properties": {},
+      "widgets_values": [
+        "## ReCaVSR — upscale ANY video\n\n**Load Video** → pick any clip → **Run**. Nothing else to set.\n\n**ReCaVSR Upscale Video (Auto Fit)** picks the biggest scale that is safe on this 16 GB card (up to `max_scale` 4, output long side up to `max_long_side` 3840 = 4K). If it ever runs out of memory it frees memory and retries a bit smaller by itself instead of failing.\n\nThe **Chosen size** box shows what it did, e.g. `2560x1440 -> 3840x2160`.\n\n- Small clips (480p-720p) get the full trained 4x = best quality.\n- `max_long_side`: 3840 = 4K, 2560 = 1440p, 1920 = 1080p.\n- `color_fix` wavelet if colours drift.\n- 15 s at 4K takes about 3 min."
+      ],
+      "widgets_values_named": {
+        "text": "## ReCaVSR — upscale ANY video\n\n**Load Video** → pick any clip → **Run**. Nothing else to set.\n\n**ReCaVSR Upscale Video (Auto Fit)** picks the biggest scale that is safe on this 16 GB card (up to `max_scale` 4, output long side up to `max_long_side` 3840 = 4K). If it ever runs out of memory it frees memory and retries a bit smaller by itself instead of failing.\n\nThe **Chosen size** box shows what it did, e.g. `2560x1440 -> 3840x2160`.\n\n- Small clips (480p-720p) get the full trained 4x = best quality.\n- `max_long_side`: 3840 = 4K, 2560 = 1440p, 1920 = 1080p.\n- `color_fix` wavelet if colours drift.\n- 15 s at 4K takes about 3 min."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      3,
+      1,
+      "VIDEO"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "RECAVSR"
+    ],
+    [
+      4,
+      3,
+      1,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      3,
+      0,
+      5,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9090909090909091,
+      "offset": [
+        84.06620483398439,
+        120.04508924484256
+      ]
+    },
+    "frontendVersion": "1.58.5",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
