@@ -36,10 +36,12 @@ No cloud, no API costs - everything renders on your machine.
 ## Quick start
 
 ```bash
-git clone https://github.com/Ankityouo/drama-factory.git
-cd drama-factory
+git clone https://github.com/Ankityouo/drama-factory.git C:\DramaSeries
+cd C:\DramaSeries
 copy config.example.json config.json   # then set comfy_shared_dir (see docs/setup.md)
 ```
+
+Everything lives inside **`C:\DramaSeries`** — the engine, rules, skill, workflows, config, and every series you generate. Whenever you want to make a new drama series later, just open a new AI agent session, select `C:\DramaSeries` as the folder, and say *"Read the pipeline and start creating a drama series."*
 
 1. **Install** - give your agent [docs/setup.md](docs/setup.md); it walks the install step by
    step (GPU check, ComfyUI, custom nodes, models, Python deps, smoke test). Or do it yourself.
@@ -54,11 +56,12 @@ copy config.example.json config.json   # then set comfy_shared_dir (see docs/set
 
 Paste this to your agent (Claude Code / Codex / anything with a terminal):
 
-> Clone this repo, follow docs/setup.md to install the whole pipeline on this PC (verify every
-> step), then read skill/SKILL.md and rules/ and make me a 6-episode drama series: pick a hooky
-> original story, build the reference sheets and prompts, run check_prompts.py until ALL GOOD,
-> then run night_run.py for all 6 episodes. Don't stop to ask me questions - I'll check the
-> episodes in the morning.
+> Clone https://github.com/Ankityouo/drama-factory.git into C:\DramaSeries (so the entire pipeline
+> lives in one folder), follow docs/setup.md to install everything on this PC (verify every step),
+> then read skill/SKILL.md and rules/ and make me a 6-episode drama series: pick a hooky original
+> story, build the reference sheets and prompts, run check_prompts.py until ALL GOOD, then run
+> night_run.py for all 6 episodes. Don't stop to ask me questions - I'll check the episodes in the
+> morning.
 
 ## How it works
 

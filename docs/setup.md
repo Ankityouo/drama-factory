@@ -7,6 +7,17 @@ You are installing: ComfyUI (the local render server) + custom nodes + the AI mo
 downloads) + the engine's Python packages + ffmpeg. Everything is local and free — no cloud,
 no accounts, no subscriptions.
 
+**Install folder:** Clone this repo into **`C:\DramaSeries`** so the entire pipeline (`engine/`,
+`rules/`, `skill/`, `workflows/`, `docs/`, `config.json`, and every series you create) lives in
+one folder. Whenever you want to make a new drama series later, open a new AI agent session,
+select **`C:\DramaSeries`** as the workspace folder, and tell the agent to read the pipeline and
+start creating.
+
+```powershell
+git clone https://github.com/Ankityouo/drama-factory.git C:\DramaSeries
+cd C:\DramaSeries
+```
+
 ## 1. Check the PC
 
 | What | Need | Check |
@@ -136,7 +147,7 @@ Check: every file exists where it should: `Get-ChildItem <folder> -Recurse -Filt
 
 ## 7. Engine dependencies
 
-From the repo root:
+From `C:\DramaSeries` (the repo root):
 
 ```bash
 pip install -r engine/requirements.txt
@@ -164,7 +175,7 @@ Open `config.json` and set:
 
 ## 9. Smoke test
 
-From the repo root — all three must behave before the first real render:
+From `C:\DramaSeries` (the repo root) — all three must behave before the first real render:
 
 ```powershell
 python -c "import sys; sys.path.insert(0, 'engine'); import config, comfy; print(comfy.SHARED)"
